@@ -11,6 +11,30 @@ const LISTS = ["publications", "ongoing", "projects", "timeline", "honors", "new
 const PLACEHOLDER = /\[[^\]]*(입력|필요|TODO|URL)[^\]]*\]/;
 const PHONE = /\+?\d{2,3}[\s)-]*\d{2,4}[\s-]\d{3,4}[\s-]?\d{0,4}/;
 const MONEY = /\$\s?\d/;
+// Only this email may ever appear on the site.
+const ALLOWED_EMAILS = new Set(["chae2646@korea.ac.kr"]);
+const EMAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
+// Street-address patterns (Korean road names, postal codes).
+const ADDRESS = /\b\d{1,4},?\s*[A-Z][a-z]+-(ro|gil|daero)\b|\b(ro|gil)\s*\d+|[가-힣]+(로|길)\s*\d+|\b\d{5}\b(?!\s*(papers|items))/;
+
+// Optional private denylist: one string per line in private/denylist.txt (git-ignored).
+// Put anything that must never be published there, e.g. references' phone numbers.
+let deny = [];
+try {
+  deny = readFileSync(new URL("../private/denylist.txt", import.meta.url), "utf8")
+    .split("\n").map((s) => s.trim()).filter((s) => s && !s.startsWith("#"));
+} catch { /* file is optional */ }
+
+function scanSensitive(at, text) {
+  for (const e of text.match(EMAIL) ?? []) {
+    if (!ALLOWED_EMAILS.has(e.toLowerCase())) err(at, `email not allowed on the site: ${e}`);
+  }
+  if (ADDRESS.test(text)) err(at, "looks like it contains a street address");
+  for (const d of deny) if (text.includes(d)) err(at, "contains a string from private/denylist.txt");
+}
+
+// Scan the whole file once, so nothing slips through a field the per-item checks skip.
+scanSensitive("content.json", JSON.stringify(data));
 
 for (const key of ["profile", ...LISTS]) {
   if (!(key in data)) err("root", `missing "${key}"`);

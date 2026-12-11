@@ -17,7 +17,7 @@ Notion "Website CMS" (source of truth) → Notion MCP → `content/content.json`
 1. **Never invent facts.** Every item in `content.json` must come from a Notion row and keep its `sourceId` (the Notion page id). No new claims, numbers, dates, or self-descriptions.
 2. **Only `Public = true` rows** may appear in `content.json`.
 3. **Profile text is the owner's.** Copy it from the Notion Profile page as written. Never rewrite, embellish, or "improve" it.
-4. **Never show** phone numbers, home address, reference contacts, or scholarship amounts (`Amount`).
+4. **Never show** phone numbers, home or office addresses, anyone else's email or contact details (references, supervisors), or scholarship amounts (`Amount`). The only email allowed on the site is chae2646@korea.ac.kr. `npm run validate` enforces this and runs automatically before every build.
 5. Publications with `Status = In Preparation` go to `ongoing`, not `publications`.
 6. **Changes ship only as a pull request** on a branch named `agent/update-YYYYMMDD-HHMM`. Never push to `main`. Never merge.
 7. Every run writes a decision log to `logs/run-YYYYMMDD-HHMM.md` and links it in the PR body.
