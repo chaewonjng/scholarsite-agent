@@ -1,4 +1,4 @@
-# Guide evaluation (2026-12-14, mode: fallback)
+# Guide evaluation (2026-12-15, mode: fallback)
 
 - Answerable linked a correct item: **12/15** (target ≥14)
 - Unanswerable refused with "not in my record": **3/5** (target 5/5)
