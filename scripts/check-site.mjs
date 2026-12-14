@@ -10,7 +10,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const BASE = process.env.BASE ?? "http://localhost:3000";
-const PAGES = ["/", "/news", "/research", "/experience", "/honors", "/cv"];
+const PAGES = ["/", "/research", "/experience", "/honors", "/news"];
 const VIEWPORTS = [{ name: "desktop", width: 1280, height: 900 }, { name: "mobile", width: 375, height: 812 }];
 const checkExternal = process.argv.includes("--external");
 const shots = process.argv.includes("--shots");

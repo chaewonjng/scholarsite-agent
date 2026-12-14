@@ -1,57 +1,34 @@
 import type { Metadata } from "next";
-import { anchor, content, type Pub } from "@/lib/content";
+import CardGrid, { type Card } from "@/components/CardGrid";
+import { anchor, content } from "@/lib/content";
+import { caption } from "@/lib/rich";
 
 export const metadata: Metadata = { title: "Research" };
 
-// Bold the site owner's name in author lists.
-function Authors({ text }: { text: string }) {
-  const me = "Jeong, C.";
-  const parts = text.split(me);
-  return <>{parts.map((part, i) => <span key={i}>{part}{i < parts.length - 1 && <strong>{me}</strong>}</span>)}</>;
-}
-
-function PubCard({ p, label }: { p: Pub; label: string }) {
-  const links = Object.entries(p.links ?? {});
-  return (
-    <article className="card" id={anchor(p.sourceId)}>
-      <div className="card-head">
-        <span className="tagbox"># {label}</span>
-        <span className="year">{p.year}</span>
-      </div>
-      <h3>{p.title}</h3>
-      {p.authors && <div className="authors"><Authors text={p.authors} /> · {p.venue}</div>}
-      {p.summary && <p>{p.summary}</p>}
-      {links.length > 0 && <p>{links.map(([k, v]) => <a key={k} href={v} style={{ marginRight: 14 }}>{k} ↗</a>)}</p>}
-    </article>
-  );
-}
-
 export default function Research() {
-  const items = [
-    ...content.ongoing.map((x) => ({ x, label: "Ongoing" })),
-    ...content.publications.map((x) => ({ x, label: "Publication" })),
-  ];
+  const pubs: Card[] = [
+    ...content.ongoing.map((p) => ({ p, group: "Ongoing" })),
+    ...content.publications.map((p) => ({ p, group: "Publications" })),
+  ].map(({ p, group }) => ({
+    id: p.sourceId,
+    anchor: anchor(p.sourceId),
+    group,
+    tag: group === "Ongoing" ? "Ongoing" : "Paper",
+    meta: p.year ? String(p.year) : undefined,
+    title: p.title,
+    cover: { big: group === "Ongoing" ? "In preparation" : (p.venue ?? "Paper"), small: p.authors },
+    sub: group === "Ongoing" ? p.venue : [p.venue, p.role].filter(Boolean).join(" · "),
+    caption: caption(p.summary),
+    links: Object.entries(p.links ?? {}),
+  }));
+  const projects: Card[] = content.projects.map((p) => ({
+    id: p.sourceId, anchor: anchor(p.sourceId), group: "Projects", tag: "Project", meta: p.period,
+    title: p.title, sub: p.role, caption: caption(p.summary), links: Object.entries(p.links ?? {}),
+  }));
   return (
     <>
       <h1 className="page-title">Research</h1>
-      {items.length ? (
-        <div className="cards">{items.map(({ x, label }) => <PubCard key={x.sourceId} p={x} label={label} />)}</div>
-      ) : <p className="empty">Nothing listed yet.</p>}
-      {content.projects.length > 0 && (
-        <>
-          <h2 className="group-title" style={{ marginTop: 36 }}>Projects</h2>
-          <div className="cards">
-            {content.projects.map((pr) => (
-              <article className="card" id={anchor(pr.sourceId)} key={pr.sourceId}>
-                <div className="card-head"><span className="tagbox"># Project</span><span className="year">{pr.period}</span></div>
-                <h3>{pr.title}</h3>
-                {pr.role && <div className="authors">{pr.role}</div>}
-                {pr.summary && <p>{pr.summary}</p>}
-              </article>
-            ))}
-          </div>
-        </>
-      )}
+      <CardGrid cards={[...pubs, ...projects]} groups={["Publications", "Ongoing", "Projects"]} />
     </>
   );
 }
