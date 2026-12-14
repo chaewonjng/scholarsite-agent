@@ -6,6 +6,7 @@
 // The rules live here, not in the model's head, so every run is reproducible and testable.
 // The agent's job is to observe (MCP), run this, inspect the result, self-check the site and open the PR.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
 
 const args = process.argv.slice(2);
 const snapPath = args[0];
@@ -25,8 +26,17 @@ const snap = JSON.parse(readFileSync(snapPath, "utf8"));
 const current = existsSync(outPath) ? JSON.parse(readFileSync(outPath, "utf8")) : {};
 
 const PLACEHOLDER = /\[[^\]]*(입력|필요|TODO|URL)[^\]]*\]/;
+const publicDir = opt("--public", "public");
+
+// A link is dead if it points to a site file that does not exist, or is not a web address at all.
+// (External URLs that 404 are caught later by `npm run check -- --external`.)
+function deadLinks(item) {
+  const urls = Object.values(item.links ?? {});
+  return urls.filter((u) => (u.startsWith("/") ? !existsSync(join(publicDir, u.split("#")[0])) : !/^https?:\/\/[^\s]+\.[^\s]+/.test(u)));
+}
 const clean = (v) => (typeof v === "string" ? v.trim() : v);
-const nonEmpty = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== "" && v != null && !(Array.isArray(v) && v.length === 0)));
+const isEmpty = (v) => v === "" || v == null || (Array.isArray(v) && v.length === 0) || (typeof v === "object" && !Array.isArray(v) && Object.keys(v).length === 0);
+const nonEmpty = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => !isEmpty(v)));
 
 // ---- mapping: Notion row -> site item (only fields the site shows; never Amount) ----
 const mappers = {
@@ -66,6 +76,7 @@ const mappers = {
       supervisor: clean(r.props.Supervisor),
       summary: clean(r.props.Summary),
       tags: r.props.Tags ?? [],
+      links: nonEmpty({ link: r.props.Link }),
     }),
   Honors: (r) =>
     nonEmpty({
@@ -76,6 +87,7 @@ const mappers = {
       year: clean(r.props.Year),
       summary: clean(r.props.Summary),
       tags: r.props.Tags ?? [],
+      links: nonEmpty({ link: r.props.Link }),
     }),
   News: (r) =>
     nonEmpty({
@@ -84,6 +96,7 @@ const mappers = {
       title: clean(r.props.Name),
       summary: clean(r.props.Summary),
       tags: r.props.Tags ?? [],
+      links: nonEmpty({ link: r.props.Link }),
     }),
 };
 
@@ -116,6 +129,12 @@ for (const [db, rows] of Object.entries(snap.databases)) {
       // keep whatever was published before; never publish a placeholder
       if (prev) next[prev.list].push(prev.item);
       decisions.push({ db, id: r.id, title, decision: "hold", reason: "has a placeholder like [입력 필요]; owner must fill it in Notion" + (prev ? " (kept previous version)" : "") });
+      continue;
+    }
+    const dead = deadLinks(item);
+    if (dead.length) {
+      if (prev) next[prev.list].push(prev.item);
+      decisions.push({ db, id: r.id, title, decision: "hold", reason: `dead link: ${dead.join(", ")}` + (prev ? " (kept previous version)" : "") });
       continue;
     }
     next[list].push(item);
