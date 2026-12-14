@@ -48,7 +48,7 @@ npm run validate               # content rules
 npm run build && npx next start -p 3000
 npm run check -- --shots       # self-check (needs Chrome)
 ```
-The site is one wide page (sidebar + sections: About, Ask about my work, News, Research, Experience, Honors, CV) inside a browser-window frame; guide answers link to `/#item-…` anchors.
+The site is a landscape browser-window layout: a fixed sidebar (name, photo, menu) and a right panel that shows one section per click — About + guide, News, Research, Experience (filter tabs), Honors, CV. Guide answers link straight to the item (e.g. `/experience#item-…` opens the right tab).
 ```bash
 npm run eval:sync              # acceptance test 1
 npm run eval:guide             # acceptance test 3 (guide must be running)
@@ -61,7 +61,7 @@ Maintainer agent: open the folder in Claude Code, connect the servers in `.mcp.j
 | # | Criterion (from the proposal) | How it is checked | Result |
 |---|---|---|---|
 | 1 | Update detection: 6 planted changes handled, nothing invented | `npm run eval:sync` on a fictional fixture (new paper, edited entry, new project, un-published item, dead link, touched-but-unchanged row) | **6/6** ✅ plus safety checks (no amounts, removed items gone) |
-| 2 | Self-check: 0 broken links, no overflow at 375px, accessibility | `npm run check` (Playwright + axe-core, every page at 1280px and 375px) | **Pass** ✅ — caught real contrast failures twice (chip text 4.07:1; after the redesign, gray text on 46 nodes) and both were fixed before merging |
+| 2 | Self-check: 0 broken links, no overflow at 375px, accessibility | `npm run check` (Playwright + axe-core, every page at 1280px and 375px) | **Pass** ✅ — caught real problems three times — chip text contrast 4.07:1, gray text contrast on 46 nodes after the redesign, and an 82px mobile overflow hidden by a clipped container (the check was extended to detect it) — all fixed before merging |
 | 3 | Guide: ≥14/15 answerable linked correctly, 5/5 refusals, 0 invented items | `npm run eval:guide` on `eval/guide-questions.json` | Keyword baseline 12/15, 3/5 (`eval/results-guide-fallback.md`). Claude run: _pending API key_ |
 | 4 | 4 of 5 classmates find the right item within 60 s | `eval/visitor-task.md` | _pending_ |
 
