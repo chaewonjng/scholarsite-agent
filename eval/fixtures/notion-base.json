@@ -1,0 +1,106 @@
+{
+ "fetchedAt": "2026-12-01T00:00:00Z",
+ "source": "FIXTURE (fictional person, for acceptance test 1)",
+ "profile": {
+  "id": "fx-profile",
+  "lastEdited": "2026-12-01T00:00:00Z",
+  "fields": {
+   "Name": "Jane Doe",
+   "Affiliation": "B.S. student, Example University",
+   "Email": "",
+   "Google Scholar": "https://scholar.google.com/citations?user=FIXTURE",
+   "GitHub": "https://github.com/example",
+   "LinkedIn": "",
+   "One-line intro": "Fictional profile used only for testing.",
+   "Bio": "Fictional.",
+   "Research interests": "Testing \u00b7 Fixtures",
+   "Skills": "Python",
+   "Photo": "missing",
+   "CV PDF": "missing"
+  }
+ },
+ "databases": {
+  "Publications": [
+   {
+    "id": "fx-pub-1",
+    "public": true,
+    "lastEdited": "2026-12-01T00:00:00Z",
+    "props": {
+     "Name": "A Study of Example Systems",
+     "Authors": "Doe, J.",
+     "Venue": "Example Journal",
+     "Year": 2025,
+     "Status": "Published",
+     "Author Role": "1st author",
+     "Summary": "An example paper.",
+     "Tags": [
+      "Testing"
+     ],
+     "Link": "https://example.org/paper",
+     "PDF": "",
+     "Code": "",
+     "Order": 1
+    }
+   },
+   {
+    "id": "fx-pub-2",
+    "public": true,
+    "lastEdited": "2026-12-01T00:00:00Z",
+    "props": {
+     "Name": "Old Workshop Paper",
+     "Authors": "Doe, J.",
+     "Venue": "Example Workshop",
+     "Year": 2024,
+     "Status": "Published",
+     "Author Role": "1st author",
+     "Summary": "Will be un-published.",
+     "Tags": [],
+     "Link": "",
+     "PDF": "",
+     "Code": "",
+     "Order": 2
+    }
+   }
+  ],
+  "Projects": [],
+  "Timeline": [
+   {
+    "id": "fx-tl-1",
+    "public": true,
+    "lastEdited": "2026-12-01T00:00:00Z",
+    "props": {
+     "Name": "Research Intern, Example Lab",
+     "Category": "Research",
+     "Organization": "Example University",
+     "Position": "Research Intern",
+     "Start": "2025-03-01",
+     "End": null,
+     "Supervisor": "Prof. Example",
+     "Summary": "Built evaluation scripts.",
+     "Tags": [],
+     "Link": "",
+     "Order": 1
+    }
+   }
+  ],
+  "Honors": [
+   {
+    "id": "fx-hon-1",
+    "public": true,
+    "lastEdited": "2026-12-01T00:00:00Z",
+    "props": {
+     "Name": "Example Award",
+     "Type": "Award",
+     "Issuer": "Example Society",
+     "Year": "2025",
+     "Amount": "$1,000",
+     "Summary": "",
+     "Tags": [],
+     "Link": "",
+     "Order": 1
+    }
+   }
+  ],
+  "News": []
+ }
+}

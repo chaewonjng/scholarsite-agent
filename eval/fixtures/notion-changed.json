@@ -1,0 +1,161 @@
+{
+ "fetchedAt": "2026-12-10T00:00:00Z",
+ "source": "FIXTURE (fictional person, for acceptance test 1)",
+ "profile": {
+  "id": "fx-profile",
+  "lastEdited": "2026-12-01T00:00:00Z",
+  "fields": {
+   "Name": "Jane Doe",
+   "Affiliation": "B.S. student, Example University",
+   "Email": "",
+   "Google Scholar": "https://scholar.google.com/citations?user=FIXTURE",
+   "GitHub": "https://github.com/example",
+   "LinkedIn": "",
+   "One-line intro": "Fictional profile used only for testing.",
+   "Bio": "Fictional.",
+   "Research interests": "Testing \u00b7 Fixtures",
+   "Skills": "Python",
+   "Photo": "missing",
+   "CV PDF": "missing"
+  }
+ },
+ "databases": {
+  "Publications": [
+   {
+    "id": "fx-pub-1",
+    "public": true,
+    "lastEdited": "2026-12-01T00:00:00Z",
+    "props": {
+     "Name": "A Study of Example Systems",
+     "Authors": "Doe, J.",
+     "Venue": "Example Journal",
+     "Year": 2025,
+     "Status": "Published",
+     "Author Role": "1st author",
+     "Summary": "An example paper.",
+     "Tags": [
+      "Testing"
+     ],
+     "Link": "https://example.org/paper",
+     "PDF": "",
+     "Code": "",
+     "Order": 1
+    }
+   },
+   {
+    "id": "fx-pub-2",
+    "public": false,
+    "lastEdited": "2026-12-09T00:00:00Z",
+    "props": {
+     "Name": "Old Workshop Paper",
+     "Authors": "Doe, J.",
+     "Venue": "Example Workshop",
+     "Year": 2024,
+     "Status": "Published",
+     "Author Role": "1st author",
+     "Summary": "Will be un-published.",
+     "Tags": [],
+     "Link": "",
+     "PDF": "",
+     "Code": "",
+     "Order": 2
+    }
+   },
+   {
+    "id": "fx-pub-3",
+    "public": true,
+    "lastEdited": "2026-12-09T00:00:00Z",
+    "props": {
+     "Name": "A New Preprint on Examples",
+     "Authors": "Doe, J., & Roe, R.",
+     "Venue": "arXiv",
+     "Year": 2026,
+     "Status": "Published",
+     "Author Role": "1st author",
+     "Summary": "A new paper.",
+     "Tags": [
+      "Testing"
+     ],
+     "Link": "https://arxiv.org/abs/0000.00000",
+     "PDF": "",
+     "Code": "",
+     "Order": 0
+    }
+   }
+  ],
+  "Projects": [
+   {
+    "id": "fx-proj-1",
+    "public": true,
+    "lastEdited": "2026-12-09T00:00:00Z",
+    "props": {
+     "Name": "Example Dashboard",
+     "Period": "2026",
+     "Role": "Developer",
+     "Summary": "A small dashboard.",
+     "Tech": [
+      "Python"
+     ],
+     "Tags": [],
+     "Link": "https://example.org/dashboard",
+     "Code": "",
+     "Demo": "",
+     "Order": 1
+    }
+   }
+  ],
+  "Timeline": [
+   {
+    "id": "fx-tl-1",
+    "public": true,
+    "lastEdited": "2026-12-09T00:00:00Z",
+    "props": {
+     "Name": "Research Intern, Example Lab",
+     "Category": "Research",
+     "Organization": "Example University",
+     "Position": "Research Intern",
+     "Start": "2025-03-01",
+     "End": null,
+     "Supervisor": "Prof. Example",
+     "Summary": "Built evaluation scripts and a dashboard.",
+     "Tags": [],
+     "Link": "",
+     "Order": 1
+    }
+   }
+  ],
+  "Honors": [
+   {
+    "id": "fx-hon-1",
+    "public": true,
+    "lastEdited": "2026-12-09T00:00:00Z",
+    "props": {
+     "Name": "Example Award",
+     "Type": "Award",
+     "Issuer": "Example Society",
+     "Year": "2025",
+     "Amount": "$1,500",
+     "Summary": "",
+     "Tags": [],
+     "Link": "",
+     "Order": 1
+    }
+   }
+  ],
+  "News": [
+   {
+    "id": "fx-news-1",
+    "public": true,
+    "lastEdited": "2026-12-09T00:00:00Z",
+    "props": {
+     "Name": "Slides from my talk are online",
+     "Date": "2026-12-05",
+     "Summary": "",
+     "Tags": [],
+     "Link": "/files/talk-slides-missing.pdf",
+     "Order": 1
+    }
+   }
+  ]
+ }
+}

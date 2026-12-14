@@ -20,6 +20,7 @@ const opt = (name, def) => {
 };
 const outPath = opt("--out", "content/content.json");
 const logPath = opt("--log", null);
+const decisionsPath = opt("--decisions", null); // machine-readable decisions (used by eval-sync)
 const dry = args.includes("--dry");
 
 const snap = JSON.parse(readFileSync(snapPath, "utf8"));
@@ -191,6 +192,7 @@ const md = [
   ...decisions.map((d) => `| ${d.db} | ${String(d.title).replace(/\|/g, "\\|").slice(0, 80)} | **${d.decision}** | ${d.reason} |`),
 ].join("\n");
 if (logPath) writeFileSync(logPath, md + "\n");
+if (decisionsPath) writeFileSync(decisionsPath, JSON.stringify(decisions, null, 2));
 
 console.log(JSON.stringify({ changed, counts }, null, 0));
 if (!logPath) console.log(md);
