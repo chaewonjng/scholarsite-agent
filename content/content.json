@@ -1,18 +1,17 @@
 {
-  "syncedAt": "2026-12-15T00:20:00+09:00",
+  "syncedAt": "2026-12-15T01:00:00+09:00",
   "source": "Notion Website CMS (via Notion MCP)",
   "profile": {
     "sourceId": "4333ba61-8687-8146-bda6-c7e2d706be44",
     "name": "Chaewon Jeong",
     "affiliation": "B.S. student, Digital Business (MIS), Korea University",
     "email": "chae2646@korea.ac.kr",
-    "intro": "Hi, I'm Chaewon (채원), an undergraduate researcher interested in AI safety and the behavioral interpretability of large language models.",
-    "bio": "I'm studying Digital Business (MIS) at Korea University and work in the Behavioral AI Evaluation & Machine Learning Laboratory with Prof. Hyungu Kahng. My research asks how LLMs make intuitive errors, and whether prompting them to \"think carefully\" actually fixes those errors. To answer this, I adapt cognitive bias tasks from cognitive science and trace model decisions through hidden layers with logit lens and activation patching. I have also studied cross-linguistic moral preferences in LLMs (Electronics, 2025), and worked on financial data analytics projects on cryptocurrency volatility and stablecoin custody.",
+    "intro": "Hi, I'm Chaewon (채원), an undergraduate researcher studying **how large language models reason, and where they fail**.",
+    "bio": "At Korea University's Behavioral AI Evaluation & Machine Learning Lab (Prof. Hyungu Kahng), I test whether **\"think carefully\" prompting really fixes LLMs' intuitive errors**, tracing their decisions layer by layer. I've also studied **cross-linguistic moral preferences in LLMs** (Electronics, 2025) and financial data analytics.",
     "interests": [
-      "AI safety",
-      "Behavioral interpretability of LLMs",
-      "Mechanistic interpretability",
-      "Reasoning and cognitive biases in LLMs"
+      "AI Safety",
+      "LLM Interpretability",
+      "Reasoning & Cognitive Biases"
     ],
     "skills": "Python, R, STATA, SQL, LaTeX · Korean (native), English",
     "photo": "/profile.jpg",
