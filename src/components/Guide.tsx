@@ -38,7 +38,7 @@ export default function Guide({ suggestions }: { suggestions: string[] }) {
   return (
     <section className="guide" aria-labelledby="guide-title">
       <h2 id="guide-title" className="guide-title">Ask about my work</h2>
-      <p className="hint">Type a topic or method — the guide points you to the most relevant work on this page, and says so when something isn&apos;t in my record.</p>
+      <p className="hint">Type a topic or method — the guide points you to the most relevant work on this site, and says so when something isn&apos;t in my record.</p>
       <form onSubmit={(e) => { e.preventDefault(); ask(q); }}>
         <label htmlFor="guide-q" className="sr-only">Your question</label>
         <input id="guide-q" value={q} onChange={(e) => setQ(e.target.value)} maxLength={300}

@@ -10,7 +10,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const BASE = process.env.BASE ?? "http://localhost:3000";
-const PAGES = ["/"]; // single-page site; sections are anchors
+const PAGES = ["/", "/news", "/research", "/experience", "/honors", "/cv"];
 const VIEWPORTS = [{ name: "desktop", width: 1280, height: 900 }, { name: "mobile", width: 375, height: 812 }];
 const checkExternal = process.argv.includes("--external");
 const shots = process.argv.includes("--shots");
@@ -33,7 +33,17 @@ for (const vp of VIEWPORTS) {
     page.on("console", (m) => m.type() === "error" && consoleErrors.push(m.text()));
     const res = await page.goto(BASE + path, { waitUntil: "networkidle" });
     const status = res?.status() ?? 0;
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    // page-level overflow, plus content that is cut off by a clipped container (overflow: hidden)
+    const overflow = await page.evaluate(() => {
+      const page = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+      const vw = document.documentElement.clientWidth;
+      let clipped = 0;
+      for (const el of document.querySelectorAll("main *, aside *")) {
+        const r = el.getBoundingClientRect();
+        if (r.width && r.height && r.right > vw + 1) clipped = Math.max(clipped, Math.round(r.right - vw));
+      }
+      return Math.max(page, clipped);
+    });
     await page.addScriptTag({ content: axeSource });
     const axe = await page.evaluate(async () => {
       // @ts-ignore

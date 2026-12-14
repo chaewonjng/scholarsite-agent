@@ -13,8 +13,8 @@ export type TimelineItem = {
   sourceId: string; title: string; category?: string; organization?: string; position?: string;
   start?: string; end?: string; supervisor?: string; summary?: string; tags?: string[];
 };
-export type Honor = { sourceId: string; title: string; type?: string; issuer?: string; year?: string; summary?: string; tags?: string[] };
-export type News = { sourceId: string; date?: string; title: string; summary?: string; tags?: string[] };
+export type Honor = { sourceId: string; title: string; type?: string; issuer?: string; year?: string; summary?: string; tags?: string[]; links?: Links };
+export type News = { sourceId: string; date?: string; title: string; summary?: string; tags?: string[]; links?: Links };
 export type Profile = {
   sourceId?: string; name?: string; affiliation?: string; email?: string; intro?: string; bio?: string;
   interests?: string[]; skills?: string; photo?: string; cv?: string; links?: Links;
@@ -28,9 +28,14 @@ export const content = raw as unknown as Content;
 
 export type ListName = "publications" | "ongoing" | "projects" | "timeline" | "honors" | "news";
 
-/** Where an item lives on the (single-page) site. Anchors use the Notion sourceId. */
-export function hrefFor(_list: ListName, id: string): string {
-  return `/#${anchor(id)}`;
+/** Which tab (page) an item lives on. Anchors use the Notion sourceId. */
+export function hrefFor(list: ListName, id: string): string {
+  const page =
+    list === "publications" || list === "ongoing" || list === "projects" ? "/research"
+    : list === "timeline" ? "/experience"
+    : list === "honors" ? "/honors"
+    : "/news";
+  return `${page}#${anchor(id)}`;
 }
 export const anchor = (id: string) => `item-${id.replace(/-/g, "").slice(-12)}`;
 
