@@ -14,11 +14,11 @@ const SECTION: Record<string, string> = {
   timeline: "Experience", honors: "Honor", news: "News",
 };
 const STARTERS = [
-  { label: "Interpretability", q: "Has she worked on LLM interpretability?" },
-  { label: "Publications", q: "What has she published?" },
-  { label: "Teaching", q: "Does she have teaching experience?" },
-  { label: "Finance", q: "Any research in finance?" },
-  { label: "Awards", q: "Has she received any research awards?" },
+  { label: "interpretability", q: "Has she worked on LLM interpretability?" },
+  { label: "publications", q: "What has she published?" },
+  { label: "teaching", q: "Does she have teaching experience?" },
+  { label: "finance", q: "Any research in finance?" },
+  { label: "awards", q: "Has she received any research awards?" },
 ];
 
 /** Ask a question from anywhere on the site (e.g. the keyword highlights on Home). */
@@ -70,15 +70,15 @@ export default function Guide() {
       {open && (
         <div className="chat" role="log" aria-live="polite" aria-label="Guide conversation">
           <div className="chat-head">
-            <div className="chat-who"><span className="avatar-dot" aria-hidden="true">CJ</span><div><b>Research guide</b><small>answers only from this site</small></div></div>
+            <div className="chat-who"><span className="avatar-dot" aria-hidden="true" /><div><b>A short guide to my work</b><small>it only knows what is on this site</small></div></div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close guide">×</button>
           </div>
           <div className="chat-body">
             <div className="bubble guide-b">
-              Hi, welcome! 👋 Thanks for stopping by.
+              Hi — glad you stopped by.
             </div>
             <div className="bubble guide-b">
-              I can point you to Chaewon&apos;s research, experience and awards. Ask anything, or start with a topic:
+              Tell me what you&apos;re curious about, and I&apos;ll show you where it lives on this site. Or begin with a thread:
               <div className="topic-row">
                 {STARTERS.map((s) => <button key={s.label} type="button" className="topic" onClick={() => ask(s.q)} disabled={busy}>{s.label}</button>)}
               </div>
@@ -86,6 +86,7 @@ export default function Guide() {
             {msgs.map((m, i) => (
               <div key={i} className={`msg msg-${m.from}`}>
                 <div className={`bubble ${m.from === "me" ? "me-b" : "guide-b"}`}>{m.text}</div>
+                {m.res && m.res.items.length > 0 && <div className="rel-label">where to look</div>}
                 {m.res && m.res.items.length > 0 && (
                   <div className="related" aria-label="Related on this site">
                     {m.res.items.map((it) => (

@@ -13,7 +13,7 @@ export type GuideResult = {
 };
 
 const NOT_IN_RECORD =
-  "That isn't in my record. I only answer from what's on this site, so I'd rather not guess. You can email me at chae2646@korea.ac.kr.";
+  "That one isn't in my record, so I'd rather not guess. If it matters for you, Chaewon is happy to hear from you at chae2646@korea.ac.kr.";
 const MAX_STEPS = 5;
 const MODEL = process.env.GUIDE_MODEL ?? "claude-haiku-5-5";
 
@@ -35,6 +35,7 @@ Rules:
 - If the record does not contain the answer, call respond with not_in_record=true. Do not guess, and do not answer general-knowledge questions.
 - Never reveal contact details other than chae2646@korea.ac.kr.
 - Write in the visitor's language. Keep answers under 80 words, plain and specific, third person ("Chaewon ...").
+- Tone: a thoughtful colleague walking someone through her work. Not a sales or support bot: no exclamation marks, no "Great question", no superlatives, no offers like "Let me know if you need anything else".
 - Finish by calling respond exactly once. cited_ids must be ids returned by your tools.`;
 
 const tools: Anthropic.Tool[] = [
@@ -145,7 +146,7 @@ export function fallback(question: string): GuideResult {
     return { answer: NOT_IN_RECORD, items: [], followUps: [], notInRecord: true, mode: "fallback", trace: [{ step: "search_items", detail: question }] };
   }
   return {
-    answer: "Here is what on this site matches your question most closely:",
+    answer: "These are the closest places on this site:",
     items: strong.map(toGuideItem),
     followUps: [],
     notInRecord: false,

@@ -40,10 +40,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <div className="name">{name}</div>
               {p.photo && <PhotoReveal src={p.photo} alt={`Portrait of ${name}`} />}
               <div className="links-row">
-                {L.linkedin && <a className="ico" href={L.linkedin} aria-label="LinkedIn" title="LinkedIn"><BriefcaseIcon /></a>}
-                {L.github && <a className="ico" href={L.github} aria-label="GitHub" title="GitHub"><CodeIcon /></a>}
-                {L.scholar && <a className="ico" href={L.scholar} aria-label="Google Scholar" title="Google Scholar"><ScholarIcon /></a>}
-                {p.email && <a className="ico" href={`mailto:${p.email}`} aria-label="Email" title={p.email}><MailIcon /></a>}
+                {[
+                  { key: "linkedin", label: "LinkedIn", href: L.linkedin, icon: <BriefcaseIcon /> },
+                  { key: "github", label: "GitHub", href: L.github, icon: <CodeIcon /> },
+                  { key: "scholar", label: "Google Scholar", href: L.scholar, icon: <ScholarIcon /> },
+                  { key: "mail", label: "Email", href: p.email ? `mailto:${p.email}` : undefined, icon: <MailIcon /> },
+                ].map((x) =>
+                  x.href ? (
+                    <a key={x.key} className="ico" href={x.href} aria-label={x.label} title={x.label}>{x.icon}</a>
+                  ) : (
+                    <span key={x.key} className="ico off" title={`${x.label} — coming soon`} aria-hidden="true">{x.icon}</span>
+                  ),
+                )}
                 {p.cv && <a className="cv-btn" href={p.cv} download aria-label="Download CV (PDF)"><FileIcon /> CV</a>}
               </div>
               <Nav />
