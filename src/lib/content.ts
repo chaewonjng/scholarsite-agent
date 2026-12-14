@@ -28,10 +28,9 @@ export const content = raw as unknown as Content;
 
 export type ListName = "publications" | "ongoing" | "projects" | "timeline" | "honors" | "news";
 
-/** Where an item lives on the site. Anchors use the Notion sourceId. */
-export function hrefFor(list: ListName, id: string): string {
-  const page = list === "publications" || list === "ongoing" || list === "projects" ? "/research" : list === "news" ? "/" : "/experience";
-  return `${page}#${anchor(id)}`;
+/** Where an item lives on the (single-page) site. Anchors use the Notion sourceId. */
+export function hrefFor(_list: ListName, id: string): string {
+  return `/#${anchor(id)}`;
 }
 export const anchor = (id: string) => `item-${id.replace(/-/g, "").slice(-12)}`;
 

@@ -37,10 +37,10 @@ export default function Guide({ suggestions }: { suggestions: string[] }) {
 
   return (
     <section className="guide" aria-labelledby="guide-title">
-      <h2 id="guide-title">What are you looking for?</h2>
-      <p className="hint">Ask about a topic or method, and I&apos;ll point you to the most relevant work on this site.</p>
+      <h2 id="guide-title" className="guide-title">Ask about my work</h2>
+      <p className="hint">Type a topic or method — the guide points you to the most relevant work on this page, and says so when something isn&apos;t in my record.</p>
       <form onSubmit={(e) => { e.preventDefault(); ask(q); }}>
-        <label htmlFor="guide-q" className="sr-only" style={{ position: "absolute", left: -9999 }}>Your question</label>
+        <label htmlFor="guide-q" className="sr-only">Your question</label>
         <input id="guide-q" value={q} onChange={(e) => setQ(e.target.value)} maxLength={300}
           placeholder="e.g. Has she worked on interpretability?" autoComplete="off" />
         <button className="btn" disabled={busy || !q.trim()}>{busy ? "Looking…" : "Ask"}</button>
