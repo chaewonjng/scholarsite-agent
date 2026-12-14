@@ -16,7 +16,12 @@ export default function CardGrid({ cards, groups }: { cards: Card[]; groups: str
       const hash = window.location.hash.slice(1);
       if (!cards.some((c) => c.anchor === hash)) return;
       setActive("All");
-      requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ block: "center", behavior: "smooth" }));
+      requestAnimationFrame(() => {
+        const el = document.getElementById(hash);
+        el?.scrollIntoView({ block: "center", behavior: "smooth" });
+        el?.classList.add("flash"); // briefly highlight the item the guide pointed to
+        setTimeout(() => el?.classList.remove("flash"), 2200);
+      });
     };
     open();
     window.addEventListener("hashchange", open);

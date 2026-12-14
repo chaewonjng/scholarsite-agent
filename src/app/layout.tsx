@@ -5,6 +5,7 @@ import { content } from "@/lib/content";
 import Nav from "@/components/Nav";
 import Guide from "@/components/Guide";
 import PhotoReveal from "@/components/PhotoReveal";
+import MenuBar from "@/components/MenuBar";
 import { BriefcaseIcon, CodeIcon, FileIcon, MailIcon, ScholarIcon } from "@/components/Icons";
 
 // Pretendard (SIL OFL 1.1), self-hosted so the site needs no external font service.
@@ -26,9 +27,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={sans.variable}>
       <body>
-        {/* A landscape "browser window": sidebar on the left, one page at a time on the right. */}
+        {/* A MacBook-style desktop: menu bar, wallpaper, and one Safari-like window. */}
+        <MenuBar name={name} />
         <div className="window">
-          <div className="titlebar" aria-hidden="true"><span /><span /><span /></div>
+          <div className="titlebar" aria-hidden="true">
+            <div className="lights"><span className="r" /><span className="y" /><span className="g" /></div>
+            <div className="urlbar"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor" /><path d="M3 5V3.5a2 2 0 0 1 4 0V5" stroke="currentColor" strokeWidth="1.3" fill="none" /></svg>chaewon-jeong · research</div>
+            <div className="lights-spacer" />
+          </div>
           <div className="layout">
             <aside className="sidebar">
               <div className="name">{name}</div>

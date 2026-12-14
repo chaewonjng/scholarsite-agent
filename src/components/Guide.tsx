@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 
-type Item = { id: string; title: string; href: string; list: string };
+type Item = { id: string; title: string; href: string; list: string; tags?: string[] };
 type Result = {
   answer: string; items: Item[]; followUps: string[]; notInRecord: boolean;
   mode: "claude" | "fallback"; trace: { step: string; detail: string }[];
@@ -9,10 +10,16 @@ type Result = {
 type Msg = { from: "me" | "guide"; text: string; res?: Result };
 
 const SECTION: Record<string, string> = {
-  ongoing: "Ongoing", publications: "Publication", projects: "Project",
+  ongoing: "Ongoing research", publications: "Publication", projects: "Project",
   timeline: "Experience", honors: "Honor", news: "News",
 };
-const STARTERS = ["What has she published?", "Does she have teaching experience?", "Any research in finance?"];
+const STARTERS = [
+  { label: "Interpretability", q: "Has she worked on LLM interpretability?" },
+  { label: "Publications", q: "What has she published?" },
+  { label: "Teaching", q: "Does she have teaching experience?" },
+  { label: "Finance", q: "Any research in finance?" },
+  { label: "Awards", q: "Has she received any research awards?" },
+];
 
 /** Ask a question from anywhere on the site (e.g. the keyword highlights on Home). */
 export function askGuide(q: string) {
@@ -21,6 +28,7 @@ export function askGuide(q: string) {
 
 /** iMessage-style guide pinned to the bottom-right of the window. */
 export default function Guide() {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -48,29 +56,54 @@ export default function Guide() {
     window.addEventListener("guide:ask", h);
     return () => window.removeEventListener("guide:ask", h);
   });
-  useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs, busy]);
+  useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs, busy, open]);
 
-  const last = [...msgs].reverse().find((m) => m.res)?.res;
-  const chips = last?.followUps?.length ? last.followUps : STARTERS;
+  const go = (href: string) => {
+    setOpen(false); // fold the chat so the item is visible; the conversation is kept
+    const [path, hash] = href.split("#");
+    if (window.location.pathname === path && hash) window.location.hash = hash; // same page: fires hashchange
+    else router.push(href);
+  };
 
   return (
     <div className={`guide ${open ? "is-open" : ""}`}>
       {open && (
         <div className="chat" role="log" aria-live="polite" aria-label="Guide conversation">
           <div className="chat-head">
-            <span>Guide · answers only from this site</span>
+            <div className="chat-who"><span className="avatar-dot" aria-hidden="true">CJ</span><div><b>Research guide</b><small>answers only from this site</small></div></div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close guide">×</button>
           </div>
           <div className="chat-body">
-            <div className="bubble guide-b">Hi! Ask me about Chaewon&apos;s research, experience or awards — I&apos;ll point you to the right page.</div>
+            <div className="bubble guide-b">
+              Hi, welcome! 👋 Thanks for stopping by.
+            </div>
+            <div className="bubble guide-b">
+              I can point you to Chaewon&apos;s research, experience and awards. Ask anything, or start with a topic:
+              <div className="topic-row">
+                {STARTERS.map((s) => <button key={s.label} type="button" className="topic" onClick={() => ask(s.q)} disabled={busy}>{s.label}</button>)}
+              </div>
+            </div>
             {msgs.map((m, i) => (
-              <div key={i} className={`bubble ${m.from === "me" ? "me-b" : "guide-b"}`}>
-                {m.text}
+              <div key={i} className={`msg msg-${m.from}`}>
+                <div className={`bubble ${m.from === "me" ? "me-b" : "guide-b"}`}>{m.text}</div>
                 {m.res && m.res.items.length > 0 && (
-                  <ul>{m.res.items.map((it) => <li key={it.id}><a href={it.href}>{it.title}</a> <span>· {SECTION[it.list] ?? it.list}</span></li>)}</ul>
+                  <div className="related" aria-label="Related on this site">
+                    {m.res.items.map((it) => (
+                      <button key={it.id} type="button" className="rel-box" onClick={() => go(it.href)}>
+                        <span className="rel-tags">
+                          {(it.tags?.length ? it.tags : [SECTION[it.list] ?? it.list]).map((t) => <em key={t}>{t}</em>)}
+                        </span>
+                        <span className="rel-title">{it.title}</span>
+                        <span className="rel-sec">{SECTION[it.list] ?? it.list} →</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {m.res && m.res.followUps.length > 0 && (
+                  <div className="topic-row">{m.res.followUps.map((f) => <button key={f} type="button" className="topic" onClick={() => ask(f)} disabled={busy}>{f}</button>)}</div>
                 )}
                 {m.res && (
-                  <details>
+                  <details className="how">
                     <summary>{m.res.mode === "claude" ? "AI guide" : "keyword search"} · how it found this</summary>
                     <ol>{m.res.trace.map((t, j) => <li key={j}><b>{t.step}</b> <code>{t.detail}</code></li>)}</ol>
                   </details>
@@ -79,9 +112,6 @@ export default function Guide() {
             ))}
             {busy && <div className="bubble guide-b typing" aria-label="Guide is typing"><i /><i /><i /></div>}
             <div ref={end} />
-          </div>
-          <div className="chips">
-            {chips.map((s) => <button key={s} type="button" onClick={() => ask(s)} disabled={busy}>{s}</button>)}
           </div>
         </div>
       )}

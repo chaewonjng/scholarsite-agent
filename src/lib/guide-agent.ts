@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { allItems, content } from "./content";
 import { search, type Hit } from "./search";
 
-export type GuideItem = { id: string; title: string; href: string; list: string };
+export type GuideItem = { id: string; title: string; href: string; list: string; tags: string[] };
 export type GuideResult = {
   answer: string;
   items: GuideItem[];
@@ -18,7 +18,11 @@ const MAX_STEPS = 5;
 const MODEL = process.env.GUIDE_MODEL ?? "claude-haiku-5-5";
 
 const byId = () => new Map(allItems().map((it) => [it.id, it]));
-const toGuideItem = (h: { id: string; title: string; href: string; list: string }): GuideItem => ({ id: h.id, title: h.title, href: h.href, list: h.list });
+// Related-keyword boxes in the chat show each item's tags; they come from the record, not the model.
+const toGuideItem = (h: { id: string; title: string; href: string; list: string }): GuideItem => {
+  const tags = (byId().get(h.id)?.item.tags as string[] | undefined) ?? [];
+  return { id: h.id, title: h.title, href: h.href, list: h.list, tags: tags.slice(0, 3) };
+};
 
 const SYSTEM = `You are the visitor guide on Chaewon Jeong's research website. Visitors are mostly professors and admissions readers deciding whether her work matches their interests.
 
