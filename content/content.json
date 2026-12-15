@@ -1,18 +1,302 @@
 {
-  "syncedAt": null,
+  "syncedAt": "2026-12-15T12:45:00+09:00",
+  "source": "Notion Website CMS (via Notion MCP)",
   "profile": {
+    "sourceId": "4333ba61-8687-8146-bda6-c7e2d706be44",
     "name": "Chaewon Jeong",
-    "affiliation": "",
-    "email": "",
-    "intro": "",
-    "bio": "",
-    "interests": [],
-    "links": { "scholar": "", "github": "", "linkedin": "" }
+    "affiliation": "B.S. student, Digital Business (MIS), Korea University",
+    "email": "chae2646@korea.ac.kr",
+    "intro": "Hi, I'm Chaewon (채원), an undergraduate researcher focusing on **transparency** and **stability** in AI and finance.",
+    "bio": "I work toward **AI safety** through **white-box interpretability of LLMs**: opening models up to see where their reasoning goes wrong, at Korea University's Behavioral AI Evaluation & Machine Learning Lab (Prof. Hyungu Kahng). On the finance side, I study **risk transmission and stability**, from cryptocurrency volatility spillovers to stablecoin custody.",
+    "interests": [
+      "AI Safety",
+      "White-box LLM Interpretability",
+      "Financial Risk & Stability"
+    ],
+    "skills": "Python, R, STATA, SQL, LaTeX · Korean (native), English",
+    "photo": "/profile.jpg",
+    "cv": "/cv.pdf",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/chaewon-jeong-/"
+    }
   },
-  "publications": [],
-  "ongoing": [],
+  "publications": [
+    {
+      "sourceId": "4333ba61-8687-818c-9f62-fa325361b652",
+      "title": "Cross-Linguistic Moral Preferences in Large Language Models: Evidence from Distributive Justice Scenarios and Domain Persona Interventions",
+      "authors": "Jang, S., Jeong, C., Kim, J., & Kahng, H.*",
+      "venue": "Electronics",
+      "year": 2025,
+      "status": "Published",
+      "role": "2nd author",
+      "summary": "Examines how LLMs' moral preferences differ across languages using distributive justice scenarios and domain persona interventions. Contributed to data generation and analysis. Published Dec 2025. (* corresponding author)",
+      "abstract": "Large language models (LLMs) increasingly serve as decision-support systems across linguistically diverse populations, yet whether they reason consistently across languages remains underexplored. We investigate whether LLMs exhibit language-dependent preferences in distributive justice scenarios and whether domain persona prompting can reduce cross-linguistic inconsistencies. Using six behavioral economics scenarios adapted from canonical social preferences research, we evaluate Gemini 2.0 Flash across English and Korean in both baseline and persona-injected conditions, yielding 1,201,200 observations across ten professional domains. Results reveal substantial baseline cross-linguistic divergence: five of six scenarios exhibit significant language effects (9–56 percentage point gaps), including complete preference reversals. Domain persona injection reduces these gaps by 62.7% on average, with normative disciplines (sociology, economics, law, philosophy, and history) demonstrating greater effectiveness than technical domains. Systematic boundary conditions emerge: scenarios presenting isolated ethical conflict resist intervention. These findings parallel human foreign-language effects in moral psychology while demonstrating that computational agents are more amenable to alignment interventions. We propose a compensatory integration framework explaining when professional framing succeeds or fails, providing practical guidance for multilingual LLM deployment, and establishing cross-linguistic consistency as a critical alignment metric.",
+      "thumbnail": "/thumbs/electronics-2025.png",
+      "tags": [
+        "LLM",
+        "Morality",
+        "Alignment",
+        "Multilingual",
+        "Behavioral Economics"
+      ],
+      "links": {
+        "paper": "https://www.mdpi.com/2079-9292/14/24/4919"
+      }
+    }
+  ],
+  "ongoing": [
+    {
+      "sourceId": "4333ba61-8687-8146-be19-eac9a317dc30",
+      "title": "A Causal Test of the System 2 Override in LLMs",
+      "authors": "Jeong, C., & Kahng, H.",
+      "venue": "In preparation for main-track submission",
+      "year": 2026,
+      "status": "In Preparation",
+      "role": "1st author",
+      "summary": "Tests whether deliberative prompting overrides heuristic errors in open-weight LLMs, using contamination-resistant CRT variants with matched no-conflict controls and layer-wise analysis (logit/tuned lens, cross-condition activation patching with negative controls).",
+      "thumbnail": "/thumbs/kdms-2026-poster.png",
+      "tags": [
+        "LLM",
+        "Interpretability",
+        "Cognitive Science"
+      ]
+    }
+  ],
   "projects": [],
-  "timeline": [],
-  "honors": [],
-  "news": []
+  "timeline": [
+    {
+      "sourceId": "4333ba61-8687-81c5-9813-cad215e6f544",
+      "title": "B.S. in Digital Business (MIS)",
+      "category": "Education",
+      "organization": "Korea University",
+      "position": "B.S., Major in Digital Business (Management Information Systems)",
+      "start": "2023-03-01",
+      "summary": "GPA 3.91/4.00 (4.30/4.50). Selected coursework: Machine Learning, NLP with Deep Learning Architecture, Recommendation Systems & Data Strategy, Database Systems Design, Business Statistics, Linear Algebra, Operations Analytics (Optimization), Mathematical Statistics & Lab."
+    },
+    {
+      "sourceId": "4333ba61-8687-8116-b2ae-c028863ac698",
+      "title": "Research Intern, Behavioral AI Evaluation & Machine Learning Laboratory",
+      "category": "Research",
+      "organization": "Korea University",
+      "position": "Research Intern",
+      "start": "2025-03-01",
+      "supervisor": "Prof. Hyungu Kahng",
+      "summary": "Leading a first-author study that combines mechanistic interpretability and cognitive science in LLMs (ongoing). Redesigned cognitive bias experiments for generative AI and built Python pipelines to automate dataset generation. Analyzed hidden-layer decision processes with logit lens and activation patching. 2nd author on a cross-linguistic moral preference paper (Electronics, Dec 2025).",
+      "tags": [
+        "LLM",
+        "Interpretability",
+        "Python"
+      ]
+    },
+    {
+      "sourceId": "4333ba61-8687-81b6-ab13-e46380d74971",
+      "title": "Student Researcher, Financial Data Analytics Lab",
+      "category": "Research",
+      "organization": "Korea University",
+      "position": "Student Researcher",
+      "start": "2025-06-01",
+      "end": "2026-03-01",
+      "supervisor": "Prof. Haerang Park",
+      "summary": "Contributed to an NRF-funded project on cryptocurrency volatility spillovers and financial systemic risk. Wrote Python scripts to scrape, clean, and format Yahoo Finance data for econometric analysis, and helped implement standard volatility models to quantify market risk transmission.",
+      "tags": [
+        "Finance",
+        "Python"
+      ]
+    },
+    {
+      "sourceId": "4333ba61-8687-81e5-917f-c9146516742f",
+      "title": "Research Assistant, Institute for Research in Finance and Economics",
+      "category": "Research",
+      "organization": "Seoul National University",
+      "position": "Research Assistant",
+      "start": "2025-12-01",
+      "end": "2026-02-01",
+      "supervisor": "Prof. Jaewon Choi (SNU), Prof. Haerang Park (KU)",
+      "summary": "Comparative analysis of global stablecoin custody models and institutional management practices; evaluated international regulatory frameworks for their operational implications.",
+      "tags": [
+        "Finance"
+      ]
+    },
+    {
+      "sourceId": "4333ba61-8687-81fb-8b74-f2e663018064",
+      "title": "Teaching Assistant, College of Global Business Administration",
+      "category": "Teaching",
+      "organization": "Korea University",
+      "position": "Teaching Assistant",
+      "start": "2025-09-01",
+      "supervisor": "Prof. Haerang Park",
+      "summary": "Courses: Business Analysis; Blockchain and Digital Currency. Delivered a basic Python tutorial lecture and designed analytics tutorial slides; graded assignments and exams.",
+      "tags": [
+        "Teaching",
+        "Python"
+      ]
+    },
+    {
+      "sourceId": "4333ba61-8687-8124-a3ec-fbd1e90c27f5",
+      "title": "Programming Tutor, Python Mentoring Program",
+      "category": "Teaching",
+      "organization": "Korea University",
+      "position": "Programming Tutor",
+      "start": "2024-03-01",
+      "summary": "Taught foundational Python for four consecutive semesters, designing domain-specific curricula that guided non-major mentees to wins in data analytics competitions.",
+      "tags": [
+        "Teaching",
+        "Python"
+      ]
+    },
+    {
+      "sourceId": "4333ba61-8687-8124-8520-f5dd3a189b63",
+      "title": "Peer Tutor, Business Programming",
+      "category": "Teaching",
+      "organization": "Korea University, Division of Convergence Business",
+      "position": "Peer Tutor",
+      "start": "2024-03-01",
+      "end": "2024-06-01",
+      "summary": "Weekly peer tutoring and debugging sessions for the Business Programming course.",
+      "tags": [
+        "Teaching",
+        "Python"
+      ]
+    },
+    {
+      "sourceId": "4333ba61-8687-8167-a0c4-fc958b698b2c",
+      "title": "Teaching Assistant, Capacity Building Program",
+      "category": "Teaching",
+      "organization": "Korea University",
+      "position": "Teaching Assistant",
+      "start": "2024-03-01",
+      "supervisor": "Prof. Minsu Jang",
+      "summary": "Courses: Community-Based Problem Solving; Creative Education Mentoring. Mentored 20 freshmen and coached student teams on community-driven projects, collaboration, and basic data tools.",
+      "tags": [
+        "Teaching"
+      ]
+    },
+    {
+      "sourceId": "4333ba61-8687-818e-aaf1-fefb65625fbb",
+      "title": "Co-Founder & Vice President, Prism Academic Society",
+      "category": "Service",
+      "organization": "Korea University",
+      "position": "Co-Founder & Vice President",
+      "start": "2024-03-01",
+      "end": "2024-12-01",
+      "summary": "Co-founded the university's first business analytics society and ran weekly operations and corporate partnerships. Secured a national project grant (Ministry of Employment and Labor) and led a startup-corporate collaboration project. Ran technical Python seminars.",
+      "tags": [
+        "LLM",
+        "Python"
+      ]
+    }
+  ],
+  "honors": [
+    {
+      "sourceId": "4333ba61-8687-8154-a495-fa570687cf7a",
+      "title": "Best Paper Award",
+      "type": "Award",
+      "issuer": "2026 KDMS Summer Conference, Korea Data Mining Society",
+      "year": "2026",
+      "summary": "For \"Mechanisms of Intuitive Errors in Open Weight LLMs\" (Aug 24, 2026).",
+      "thumbnail": "/thumbs/kdms-2026-poster.png",
+      "tags": [
+        "Research"
+      ]
+    },
+    {
+      "sourceId": "4333ba61-8687-8105-b710-e577da7ab9a9",
+      "title": "Humanities Scholarship of the Century",
+      "type": "Scholarship",
+      "issuer": "Ministry of Education",
+      "year": "2025–",
+      "tags": [
+        "Academic"
+      ]
+    },
+    {
+      "sourceId": "4333ba61-8687-8183-94e9-cf794f42be4b",
+      "title": "KU Academic Excellence Scholarship",
+      "type": "Scholarship",
+      "issuer": "Korea University",
+      "year": "2023–2024",
+      "tags": [
+        "Academic"
+      ]
+    },
+    {
+      "sourceId": "4333ba61-8687-81f0-9984-f381232d24c7",
+      "title": "Hajeong Foundation Scholarship",
+      "type": "Scholarship",
+      "issuer": "Hajeong Foundation",
+      "year": "2025",
+      "tags": [
+        "Academic"
+      ]
+    },
+    {
+      "sourceId": "4333ba61-8687-81da-9169-db6eda8edefd",
+      "title": "Dean's List",
+      "type": "Award",
+      "issuer": "Korea University, College of Global Business Administration",
+      "year": "2023–2024",
+      "tags": [
+        "Academic"
+      ]
+    },
+    {
+      "sourceId": "4333ba61-8687-815e-b5f0-fef3d5f80402",
+      "title": "Grand Prize (1st Place), T-SUM Data Analytics & AI Competition",
+      "type": "Award",
+      "issuer": "Korea University",
+      "year": "2024",
+      "tags": [
+        "Competition"
+      ]
+    },
+    {
+      "sourceId": "4333ba61-8687-81a7-9421-c470570f8ab1",
+      "title": "Chairperson's Award, SCOUT Local Heroes 100",
+      "type": "Award",
+      "issuer": "Korea Entrepreneurship Foundation",
+      "year": "2025",
+      "tags": [
+        "Competition"
+      ]
+    }
+  ],
+  "news": [
+    {
+      "sourceId": "4333ba61-8687-811a-9313-f4ef5b6d75c8",
+      "date": "2026-08-24",
+      "title": "Received the Best Paper Award at the 2026 KDMS Summer Conference",
+      "summary": "For \"Mechanisms of Intuitive Errors in Open Weight LLMs\".",
+      "tags": [
+        "Award"
+      ]
+    },
+    {
+      "sourceId": "4333ba61-8687-814f-8903-c124ebfba31d",
+      "date": "2025-12-01",
+      "title": "Joined SNU Institute for Research in Finance and Economics as a Research Assistant",
+      "tags": [
+        "Position"
+      ]
+    },
+    {
+      "sourceId": "4333ba61-8687-81ef-93f7-c5b6184adb5e",
+      "date": "2025-12-01",
+      "title": "Our paper \"Cross-Linguistic Moral Preferences in Large Language Models\" was published in Electronics",
+      "summary": "Jang, S., Jeong, C., Kim, J., & Kahng, H.",
+      "tags": [
+        "Paper"
+      ],
+      "links": {
+        "link": "https://www.mdpi.com/2079-9292/14/24/4919"
+      }
+    },
+    {
+      "sourceId": "4333ba61-8687-81c7-ae77-c48121b2d2fd",
+      "date": "2025-03-01",
+      "title": "Joined the Behavioral AI Evaluation & Machine Learning Laboratory (Prof. Hyungu Kahng)",
+      "tags": [
+        "Position"
+      ]
+    }
+  ]
 }
