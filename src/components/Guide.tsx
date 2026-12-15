@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 type Item = { id: string; title: string; href: string; list: string; tags?: string[] };
 type Result = {
   answer: string; items: Item[]; followUps: string[]; notInRecord: boolean;
-  mode: "claude" | "fallback"; trace: { step: string; detail: string }[];
+  mode: "claude" | "gemini" | "fallback"; trace: { step: string; detail: string }[];
 };
 type Msg = { from: "me" | "guide"; text: string; res?: Result };
 
@@ -105,7 +105,7 @@ export default function Guide() {
                 )}
                 {m.res && (
                   <details className="how">
-                    <summary>{m.res.mode === "claude" ? "AI guide" : "keyword search"} · how it found this</summary>
+                    <summary>{m.res.mode !== "fallback" ? "AI guide" : "keyword search"} · how it found this</summary>
                     <ol>{m.res.trace.map((t, j) => <li key={j}><b>{t.step}</b> <code>{t.detail}</code></li>)}</ol>
                   </details>
                 )}

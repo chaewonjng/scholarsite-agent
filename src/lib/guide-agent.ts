@@ -8,7 +8,7 @@ export type GuideResult = {
   items: GuideItem[];
   followUps: string[];
   notInRecord: boolean;
-  mode: "claude" | "fallback";
+  mode: "claude" | "gemini" | "fallback";
   trace: { step: string; detail: string }[];
 };
 
@@ -116,6 +116,73 @@ export async function askClaude(question: string, apiKey: string): Promise<Guide
     });
     if (!results.length) break;
     messages.push({ role: "user", content: results });
+  }
+  return { ...fallback(question), trace: [...trace, { step: "fallback", detail: "agent did not finish" }] };
+}
+
+// ---------- Gemini (free tier) ----------
+const GEMINI_MODEL = process.env.GUIDE_GEMINI_MODEL ?? "gemini-3.5-flash-lite";
+type GPart = { text?: string; functionCall?: { id?: string; name: string; args?: Record<string, unknown> }; [k: string]: unknown };
+type GContent = { role: "user" | "model"; parts: GPart[] };
+
+// Same three tools, in Gemini's function-declaration format.
+const upper = (schema: unknown): unknown => {
+  if (Array.isArray(schema)) return schema.map(upper);
+  if (schema && typeof schema === "object") {
+    const o: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(schema)) o[k] = k === "type" && typeof v === "string" ? v.toUpperCase() : upper(v);
+    return o;
+  }
+  return schema;
+};
+const geminiTools = [{ functionDeclarations: tools.map((t) => ({ name: t.name, description: t.description, parameters: upper(t.input_schema) })) }];
+
+async function geminiCall(apiKey: string, contents: GContent[], forceRespond: boolean) {
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM }] },
+      contents,
+      tools: geminiTools,
+      // the model must always call a tool; on the last step, only `respond`
+      toolConfig: { functionCallingConfig: forceRespond ? { mode: "ANY", allowedFunctionNames: ["respond"] } : { mode: "ANY" } },
+      generationConfig: { maxOutputTokens: 700, temperature: 0.2 },
+    }),
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!res.ok) throw new Error(`gemini ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  const data = await res.json();
+  const content: GContent | undefined = data?.candidates?.[0]?.content;
+  if (!content?.parts) throw new Error("gemini: empty response");
+  return { role: "model" as const, parts: content.parts };
+}
+
+/** Gemini decides which tools to call, in what order, and when to stop or refuse. Same tools and guardrails as Claude. */
+export async function askGemini(question: string, apiKey: string): Promise<GuideResult> {
+  const trace: GuideResult["trace"] = [];
+  const p = content.profile;
+  const intro = `Site owner: ${p.name ?? "Chaewon Jeong"}, ${p.affiliation ?? ""}. Interests: ${(p.interests ?? []).join(", ")}.`;
+  const contents: GContent[] = [{ role: "user", parts: [{ text: `${intro}\n\nVisitor question: ${question}` }] }];
+
+  for (let step = 0; step < MAX_STEPS; step++) {
+    const reply = await geminiCall(apiKey, contents, step === MAX_STEPS - 1);
+    contents.push(reply); // echo the model turn back unchanged (keeps any thought signatures)
+    const calls = reply.parts.filter((x) => x.functionCall).map((x) => x.functionCall!);
+    const final = calls.find((c) => c.name === "respond");
+    if (final) {
+      trace.push({ step: "respond", detail: "answered" });
+      return { ...finalize(final.args ?? {}, trace), mode: "gemini" };
+    }
+    if (!calls.length) break;
+    contents.push({
+      role: "user",
+      parts: calls.map((c) => {
+        const args = c.args ?? {};
+        trace.push({ step: c.name, detail: JSON.stringify(args) });
+        return { functionResponse: { ...(c.id ? { id: c.id } : {}), name: c.name, response: { result: runTool(c.name, args) } } };
+      }),
+    });
   }
   return { ...fallback(question), trace: [...trace, { step: "fallback", detail: "agent did not finish" }] };
 }

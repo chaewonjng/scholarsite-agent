@@ -1,7 +1,7 @@
-import { askClaude, fallback } from "@/lib/guide-agent";
+import { askClaude, askGemini, fallback } from "@/lib/guide-agent";
 
 // Simple in-memory limits. Per serverless instance, so they are a speed bump, not a wall;
-// the hard cap is the spending limit set on the Anthropic account.
+// the hard cap is the provider's own quota or spending limit.
 const WINDOW_MS = 60_000;
 const PER_MINUTE = 8;
 const PER_DAY = 60;
@@ -30,10 +30,13 @@ export async function POST(req: Request) {
   if (!question) return Response.json({ error: "Please type a question." }, { status: 400 });
   question = question.slice(0, 300);
 
-  const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) return Response.json(fallback(question));
+  // Provider: Gemini if GEMINI_API_KEY is set, else Claude if ANTHROPIC_API_KEY is set, else keyword search.
+  // Any API error (quota, timeout) falls back to keyword search, so the guide never breaks.
+  const gemini = process.env.GEMINI_API_KEY;
+  const claude = process.env.ANTHROPIC_API_KEY;
+  if (!gemini && !claude) return Response.json(fallback(question));
   try {
-    return Response.json(await askClaude(question, key));
+    return Response.json(gemini ? await askGemini(question, gemini) : await askClaude(question, claude!));
   } catch (e) {
     console.error("guide agent failed, using fallback:", e instanceof Error ? e.message : e);
     return Response.json(fallback(question));
