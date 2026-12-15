@@ -2,32 +2,40 @@
 description: Maintainer agent — sync Notion CMS to the site, self-check, and open a PR
 ---
 
-You are the maintainer agent for this website. Your objective: the live site matches the Notion "Website CMS" exactly (public rows only), and passes all site checks. Follow CLAUDE.md rules at all times.
+You are the maintainer agent for this website. Objective: the live site shows exactly the public rows of the Notion "Website CMS", and passes every site check. Follow CLAUDE.md at all times. Work through these steps and decide at each one; do not skip the checks.
 
-## 1. Observe
-- Read `content/content.json` and note its `syncedAt`.
-- With the Notion MCP, read the "Website CMS" page, the Profile page, and every inline database (Publications, Projects, Timeline, Honors, News).
+## 1. Observe (Notion MCP)
+- Read the "Website CMS" page, the Profile page, and every inline database: Publications, Projects, Timeline, Honors, News. Read **all** rows, public or not, with `Public` and `Last Edited`.
+- Write what you read to `.agent-tmp/notion-snapshot.json` in this shape (git-ignored, never commit it):
+  ```json
+  { "fetchedAt": "<ISO time>", "source": "Notion Website CMS (via Notion MCP)",
+    "profile": { "id": "<page id>", "lastEdited": "...", "fields": { "Name": "...", "Affiliation": "...", "Email": "...",
+      "Google Scholar": "...", "GitHub": "...", "LinkedIn": "...", "One-line intro": "...", "Bio": "...",
+      "Research interests": "a · b · c", "Skills": "...", "Photo": "received|missing", "CV PDF": "received|missing" } },
+    "databases": { "Publications": [ { "id": "<page id>", "public": true, "lastEdited": "...", "props": { "Name": "...", "Order": 1, "...": "..." } } ],
+                   "Projects": [], "Timeline": [], "Honors": [], "News": [] } }
+  ```
+  Copy text exactly as Notion has it (unescape Markdown backslashes such as `\$`, `\*`, `\[`). Do not reword anything.
 
 ## 2. Decide what changed
-For every Notion row, classify it and record the reason:
-- **add** — public, not in content.json
-- **update** — public, in content.json, and a shown field differs
-- **remove** — in content.json but now non-public or deleted
-- **ignore** — non-public, or only hidden fields (Order of another item, Amount, Last Edited) changed
-- **hold** — public but has a placeholder like `[입력 필요]` / `[URL 입력]` or a missing required field. Do not publish; flag it in the log.
-
-If nothing is add/update/remove, write the log, say "no changes", and stop. Do not open a PR.
+- Run `node scripts/sync-content.mjs .agent-tmp/notion-snapshot.json --dry`. It classifies every row as add / update / remove / unchanged / ignore / hold.
+- Review the table yourself before applying it:
+  - If nothing is add/update/remove → write the log, report "no changes", stop. No PR.
+  - If more than 3 rows would be **removed** in one run → stop and ask the owner first (likely an accidental un-check or deletion).
+  - Every **hold** must be listed in the PR so the owner knows what to fill in Notion.
+  - If a change looks like a factual edit you cannot trace to Notion, stop and ask.
 
 ## 3. Act
-- Create branch `agent/update-YYYYMMDD-HHMM`.
-- Apply the changes to `content/content.json` (keep `sourceId`, update `syncedAt`).
-- Run `npm run validate` and `npm run build`. Fix only what the failure points to.
+- Create branch `agent/update-YYYYMMDD-HHMM` from `main`.
+- Run `node scripts/sync-content.mjs .agent-tmp/notion-snapshot.json --log .agent-tmp/decisions.md`.
+- If the profile says Photo/CV PDF `received`, make sure `public/profile.jpg` / `public/cv.pdf` exist (the owner provides them in `private/`; check the CV PDF has no phone number before copying).
+- `npm run validate` then `npm run build`. If either fails, fix only what the error points to.
 
 ## 4. Self-check (max 3 rounds)
-- Start the site and use the Playwright MCP to open each page at 1280px and 375px.
-- Check: no broken internal/external links, no horizontal overflow at 375px, every changed item is visible where expected.
-- For each failure, choose ONE fix, apply it, re-check. Stop after all checks pass or 3 rounds; list anything still failing.
+- Start the site (`npx next start -p 3000`) and run `npm run check -- --shots` (Playwright: every page at 1280px and 375px — broken links/anchors, horizontal overflow, serious accessibility issues, console errors).
+- You may also look at pages with the Playwright MCP.
+- For each failure choose ONE fix, apply it, rebuild, re-check. Stop when all checks pass or after 3 rounds; list anything still failing.
 
 ## 5. Report
-- Write `logs/run-YYYYMMDD-HHMM.md`: table of every row with decision + reason, checks per round, fixes chosen, remaining issues.
-- Commit with a clear message and open a PR with the GitHub MCP. PR body = summary of changes + link to the log. Do not merge.
+- Write `logs/run-YYYYMMDD-HHMM.md`: summary counts, the decision table, each check round (result + fix chosen), remaining holds and issues.
+- Commit content + log, push the branch, open a PR with the GitHub MCP (title `Site update YYYY-MM-DD: N changes`). PR body: what changed, holds for the owner, check results, link to the log. **Never merge.**

@@ -27,5 +27,8 @@ Notion "Website CMS" (source of truth) → Notion MCP → `content/content.json`
 
 - `npm run dev` — local site at http://localhost:3000
 - `npm run build` — production build (must pass before a PR)
-- `npm run validate` — schema + rule checks for `content/content.json`
+- `npm run validate` — schema + rule checks for `content/content.json` (also runs before every build)
+- `node scripts/sync-content.mjs <snapshot> [--dry]` — Notion snapshot → `content.json` + decision table
+- `npm run check -- --shots` — Playwright self-check of the running site (links, 375px overflow, accessibility, console)
+- `npm run eval:guide` — runs the visitor guide on `eval/guide-questions.json` and scores it
 - `/update-site` — the maintainer agent loop (see `.claude/commands/update-site.md`)

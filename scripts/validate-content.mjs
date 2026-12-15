@@ -9,7 +9,8 @@ const err = (where, msg) => errors.push(`${where}: ${msg}`);
 
 const LISTS = ["publications", "ongoing", "projects", "timeline", "honors", "news"];
 const PLACEHOLDER = /\[[^\]]*(입력|필요|TODO|URL)[^\]]*\]/;
-const PHONE = /\+?\d{2,3}[\s)-]*\d{2,4}[\s-]\d{3,4}[\s-]?\d{0,4}/;
+// international (+82 ...) or Korean domestic (010-..., 02-...) numbers; ISO dates and Notion ids do not match
+const PHONE = /(\+\d{1,3}[\s).-]*\d{1,4}|\b0\d{1,2})[\s).-]+\d{3,4}[\s.-]\d{4}\b/;
 const MONEY = /\$\s?\d/;
 // Only this email may ever appear on the site.
 const ALLOWED_EMAILS = new Set(["chae2646@korea.ac.kr"]);
