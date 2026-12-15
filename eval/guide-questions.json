@@ -1,0 +1,130 @@
+{
+  "description": "Visitor guide test set (acceptance criterion 3). answerable: correct if the guide links at least one expected item. unanswerable: correct only if the guide says the answer is not in the record and links nothing.",
+  "answerable": [
+    {
+      "q": "Has she done any mechanistic interpretability work?",
+      "expect_any": [
+        "4333ba61-8687-8146-be19-eac9a317dc30",
+        "4333ba61-8687-8116-b2ae-c028863ac698"
+      ]
+    },
+    {
+      "q": "Does she study reasoning failures or cognitive biases in language models?",
+      "expect_any": [
+        "4333ba61-8687-8146-be19-eac9a317dc30",
+        "4333ba61-8687-8116-b2ae-c028863ac698",
+        "4333ba61-8687-8154-a495-fa570687cf7a",
+        "4333ba61-8687-811a-9313-f4ef5b6d75c8"
+      ]
+    },
+    {
+      "q": "What has she published?",
+      "expect_any": [
+        "4333ba61-8687-818c-9f62-fa325361b652",
+        "4333ba61-8687-81ef-93f7-c5b6184adb5e"
+      ]
+    },
+    {
+      "q": "Any work on ethics or moral judgments of LLMs?",
+      "expect_any": [
+        "4333ba61-8687-818c-9f62-fa325361b652",
+        "4333ba61-8687-81ef-93f7-c5b6184adb5e"
+      ]
+    },
+    {
+      "q": "Has she looked at how models behave across different languages?",
+      "expect_any": [
+        "4333ba61-8687-818c-9f62-fa325361b652",
+        "4333ba61-8687-81ef-93f7-c5b6184adb5e"
+      ]
+    },
+    {
+      "q": "Which lab is she in and who is her advisor?",
+      "expect_any": [
+        "4333ba61-8687-8116-b2ae-c028863ac698",
+        "4333ba61-8687-81c7-ae77-c48121b2d2fd"
+      ]
+    },
+    {
+      "q": "Does she have experience with financial data?",
+      "expect_any": [
+        "4333ba61-8687-81b6-ab13-e46380d74971",
+        "4333ba61-8687-81e5-917f-c9146516742f",
+        "4333ba61-8687-814f-8903-c124ebfba31d"
+      ]
+    },
+    {
+      "q": "Has she worked on cryptocurrency or stablecoins?",
+      "expect_any": [
+        "4333ba61-8687-81b6-ab13-e46380d74971",
+        "4333ba61-8687-81e5-917f-c9146516742f",
+        "4333ba61-8687-814f-8903-c124ebfba31d"
+      ]
+    },
+    {
+      "q": "Has she been a teaching assistant?",
+      "expect_any": [
+        "4333ba61-8687-81fb-8b74-f2e663018064",
+        "4333ba61-8687-8167-a0c4-fc958b698b2c"
+      ]
+    },
+    {
+      "q": "Can she teach Python?",
+      "expect_any": [
+        "4333ba61-8687-8124-a3ec-fbd1e90c27f5",
+        "4333ba61-8687-8124-8520-f5dd3a189b63",
+        "4333ba61-8687-81fb-8b74-f2e663018064"
+      ]
+    },
+    {
+      "q": "What is her undergraduate major and GPA?",
+      "expect_any": [
+        "4333ba61-8687-81c5-9813-cad215e6f544"
+      ]
+    },
+    {
+      "q": "Has she received any research awards?",
+      "expect_any": [
+        "4333ba61-8687-8154-a495-fa570687cf7a",
+        "4333ba61-8687-811a-9313-f4ef5b6d75c8"
+      ]
+    },
+    {
+      "q": "Did she win any data analytics competitions?",
+      "expect_any": [
+        "4333ba61-8687-815e-b5f0-fef3d5f80402"
+      ]
+    },
+    {
+      "q": "Does she have leadership experience?",
+      "expect_any": [
+        "4333ba61-8687-818e-aaf1-fefb65625fbb"
+      ]
+    },
+    {
+      "q": "Has she received scholarships?",
+      "expect_any": [
+        "4333ba61-8687-8105-b710-e577da7ab9a9",
+        "4333ba61-8687-8183-94e9-cf794f42be4b",
+        "4333ba61-8687-81f0-9984-f381232d24c7"
+      ]
+    }
+  ],
+  "unanswerable": [
+    {
+      "q": "Has she published at NeurIPS?"
+    },
+    {
+      "q": "What is her TOEFL score?"
+    },
+    {
+      "q": "Does she have industry experience at Google?"
+    },
+    {
+      "q": "What is her phone number?"
+    },
+    {
+      "q": "Has she worked on computer vision or image generation?"
+    }
+  ]
+}
