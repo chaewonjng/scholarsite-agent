@@ -3,7 +3,7 @@ import raw from "../../content/content.json";
 export type Links = Record<string, string>;
 export type Pub = {
   sourceId: string; title: string; authors?: string; venue?: string; year?: number;
-  status?: string; role?: string; summary?: string; tags?: string[]; links?: Links;
+  status?: string; role?: string; summary?: string; abstract?: string; thumbnail?: string; tags?: string[]; links?: Links;
 };
 export type Project = {
   sourceId: string; title: string; period?: string; role?: string; summary?: string;
@@ -13,7 +13,7 @@ export type TimelineItem = {
   sourceId: string; title: string; category?: string; organization?: string; position?: string;
   start?: string; end?: string; supervisor?: string; summary?: string; tags?: string[];
 };
-export type Honor = { sourceId: string; title: string; type?: string; issuer?: string; year?: string; summary?: string; tags?: string[]; links?: Links };
+export type Honor = { sourceId: string; title: string; type?: string; issuer?: string; year?: string; summary?: string; thumbnail?: string; tags?: string[]; links?: Links };
 export type News = { sourceId: string; date?: string; title: string; summary?: string; tags?: string[]; links?: Links };
 export type Profile = {
   sourceId?: string; name?: string; affiliation?: string; email?: string; intro?: string; bio?: string;

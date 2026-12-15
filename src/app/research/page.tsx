@@ -19,6 +19,10 @@ export default function Research() {
     cover: { big: group === "Ongoing" ? "In preparation" : (p.venue ?? "Paper"), small: p.authors },
     sub: group === "Ongoing" ? p.venue : [p.venue, p.role].filter(Boolean).join(" · "),
     caption: caption(p.summary),
+    abstract: p.abstract,
+    image: p.thumbnail
+      ? { src: p.thumbnail, alt: group === "Ongoing" ? `Poster: ${p.title}` : `Title card: ${p.title}`, fit: group === "Ongoing" ? ("top" as const) : ("center" as const) }
+      : undefined,
     links: Object.entries(p.links ?? {}),
   }));
   const projects: Card[] = content.projects.map((p) => ({

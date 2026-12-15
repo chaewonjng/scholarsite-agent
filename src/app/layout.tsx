@@ -10,6 +10,8 @@ import { BriefcaseIcon, CodeIcon, FileIcon, MailIcon, ScholarIcon } from "@/comp
 
 // Pretendard (SIL OFL 1.1), self-hosted so the site needs no external font service.
 const sans = localFont({ src: "./fonts/PretendardVariable.woff2", variable: "--font-sans", weight: "45 920", display: "swap" });
+// Plus Jakarta Sans (SIL OFL 1.1) for the intro line: clean and professional with a slightly friendly roundness.
+const display = localFont({ src: "./fonts/PlusJakartaSans-Variable.woff2", variable: "--font-display", weight: "200 800", display: "swap" });
 
 const p = content.profile;
 const name = p.name ?? "Chaewon Jeong";
@@ -25,7 +27,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const L = p.links ?? {};
   return (
-    <html lang="en" className={sans.variable}>
+    <html lang="en" className={`${sans.variable} ${display.variable}`}>
       <body>
         {/* A MacBook-style desktop: menu bar, wallpaper, and one Safari-like window. */}
         <MenuBar name={name} />

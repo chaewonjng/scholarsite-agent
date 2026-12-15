@@ -15,6 +15,7 @@ export default function Honors() {
     title: h.title,
     sub: h.issuer,
     caption: h.summary ? caption(h.summary) : undefined,
+    image: h.thumbnail ? { src: h.thumbnail, alt: `Poster for ${h.title}`, fit: "top" as const } : undefined,
   }));
   return (
     <>

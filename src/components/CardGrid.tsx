@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 export type Card = {
   id: string; anchor: string; group: string; tag: string; meta?: string;
   title: string; sub?: string; caption?: string; cover?: { big: string; small?: string }; links?: [string, string][];
+  image?: { src: string; alt: string; fit?: "top" | "center" }; abstract?: string;
 };
 
 /** A page like the reference "Projects" grid: filter tabs + two-column cards with a short caption. */
@@ -46,7 +47,11 @@ export default function CardGrid({ cards, groups }: { cards: Card[]; groups: str
                 {c.meta && <span className="meta">{c.meta}</span>}
               </div>
             </div>
-            {c.cover && (
+            {c.image ? (
+              <div className="cover cover-img">
+                <img src={c.image.src} alt={c.image.alt} loading="lazy" style={{ objectPosition: c.image.fit === "top" ? "50% 0" : "50% 50%" }} />
+              </div>
+            ) : c.cover && (
               <div className="cover" aria-hidden="true">
                 <span className="cover-big">{c.cover.big}</span>
                 {c.cover.small && <span className="cover-small">{c.cover.small}</span>}
@@ -54,7 +59,13 @@ export default function CardGrid({ cards, groups }: { cards: Card[]; groups: str
             )}
             {c.sub && <div className="sub">{c.sub}</div>}
             {c.caption && <p className="caption">{c.caption}</p>}
-            {!!c.links?.length && <p className="links">{c.links.map(([k, v]) => <a key={k} href={v}>{k} ↗</a>)}</p>}
+            {c.abstract && (
+              <details className="abstract">
+                <summary>Abstract</summary>
+                <p>{c.abstract}</p>
+              </details>
+            )}
+            {!!c.links?.length && <p className="links">{c.links.map(([k, v]) => <a key={k} href={v} target="_blank" rel="noopener">{k === "paper" ? "Read the paper" : k} ↗</a>)}</p>}
           </article>
         ))}
       </div>

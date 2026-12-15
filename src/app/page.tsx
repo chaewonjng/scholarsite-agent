@@ -30,8 +30,7 @@ export default function Home() {
             <div className="bm-meta">{[latest.venue, latest.year].filter(Boolean).join(" · ")}</div>
           </div>
           <div className="bm-thumb" aria-hidden="true">
-            <span>{latest.venue?.split(" ")[0]}</span>
-            <small>{latest.year}</small>
+            {latest.thumbnail ? <img src={latest.thumbnail} alt="" /> : <><span>{latest.venue?.split(" ")[0]}</span><small>{latest.year}</small></>}
           </div>
         </Link>
       )}

@@ -31,7 +31,7 @@ const publicDir = opt("--public", "public");
 // A link is dead if it points to a site file that does not exist, or is not a web address at all.
 // (External URLs that 404 are caught later by `npm run check -- --external`.)
 function deadLinks(item) {
-  const urls = Object.values(item.links ?? {});
+  const urls = [...Object.values(item.links ?? {}), ...(item.thumbnail ? [item.thumbnail] : [])];
   return urls.filter((u) => (u.startsWith("/") ? !existsSync(join(publicDir, u.split("#")[0])) : !/^https?:\/\/[^\s]+\.[^\s]+/.test(u)));
 }
 const clean = (v) => (typeof v === "string" ? v.trim() : v);
@@ -50,6 +50,8 @@ const mappers = {
       status: r.props.Status,
       role: r.props["Author Role"],
       summary: clean(r.props.Summary),
+      abstract: clean(r.props.Abstract),
+      thumbnail: clean(r.props.Thumbnail),
       tags: r.props.Tags ?? [],
       links: nonEmpty({ paper: r.props.Link, pdf: r.props.PDF, code: r.props.Code }),
     }),
@@ -86,6 +88,7 @@ const mappers = {
       issuer: clean(r.props.Issuer),
       year: clean(r.props.Year),
       summary: clean(r.props.Summary),
+      thumbnail: clean(r.props.Thumbnail),
       tags: r.props.Tags ?? [],
       links: nonEmpty({ link: r.props.Link }),
     }),
