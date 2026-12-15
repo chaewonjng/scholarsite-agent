@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 export type Card = {
   id: string; anchor: string; group: string; tag: string; meta?: string;
   title: string; sub?: string; caption?: string; cover?: { big: string; small?: string }; links?: [string, string][];
-  image?: { src: string; alt: string; fit?: "top" | "center" }; abstract?: string;
+  image?: { src: string; alt: string; fit?: "top" | "center" }; abstract?: string; paper?: boolean;
 };
 
 /** A page like the reference "Projects" grid: filter tabs + two-column cards with a short caption. */
@@ -39,7 +39,7 @@ export default function CardGrid({ cards, groups }: { cards: Card[]; groups: str
       )}
       <div className="grid">
         {shown.map((c) => (
-          <article className="card" id={c.anchor} key={c.id}>
+          <article className={`card${c.paper ? " paper" : ""}`} id={c.anchor} key={c.id}>
             <div className="card-head">
               <h3>{c.title}</h3>
               <div className="tag-meta">

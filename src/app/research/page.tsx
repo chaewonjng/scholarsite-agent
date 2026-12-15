@@ -20,6 +20,7 @@ export default function Research() {
     sub: group === "Ongoing" ? p.venue : [p.venue, p.role].filter(Boolean).join(" · "),
     caption: caption(p.summary),
     abstract: p.abstract,
+    paper: true,
     image: p.thumbnail
       ? { src: p.thumbnail, alt: group === "Ongoing" ? `Poster: ${p.title}` : `Title card: ${p.title}`, fit: group === "Ongoing" ? ("top" as const) : ("center" as const) }
       : undefined,
