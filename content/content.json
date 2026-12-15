@@ -1,17 +1,17 @@
 {
-  "syncedAt": "2026-12-15T01:00:00+09:00",
+  "syncedAt": "2026-12-15T12:45:00+09:00",
   "source": "Notion Website CMS (via Notion MCP)",
   "profile": {
     "sourceId": "4333ba61-8687-8146-bda6-c7e2d706be44",
     "name": "Chaewon Jeong",
     "affiliation": "B.S. student, Digital Business (MIS), Korea University",
     "email": "chae2646@korea.ac.kr",
-    "intro": "Hi, I'm Chaewon (채원), an undergraduate researcher studying **how large language models reason, and where they fail**.",
-    "bio": "At Korea University's Behavioral AI Evaluation & Machine Learning Lab (Prof. Hyungu Kahng), I test whether **\"think carefully\" prompting really fixes LLMs' intuitive errors**, tracing their decisions layer by layer. I've also studied **cross-linguistic moral preferences in LLMs** (Electronics, 2025) and financial data analytics.",
+    "intro": "Hi, I'm Chaewon (채원), an undergraduate researcher focusing on **transparency** and **stability** in AI and finance.",
+    "bio": "I work toward **AI safety** through **white-box interpretability of LLMs**: opening models up to see where their reasoning goes wrong, at Korea University's Behavioral AI Evaluation & Machine Learning Lab (Prof. Hyungu Kahng). On the finance side, I study **risk transmission and stability**, from cryptocurrency volatility spillovers to stablecoin custody.",
     "interests": [
       "AI Safety",
-      "LLM Interpretability",
-      "Reasoning & Cognitive Biases"
+      "White-box LLM Interpretability",
+      "Financial Risk & Stability"
     ],
     "skills": "Python, R, STATA, SQL, LaTeX · Korean (native), English",
     "photo": "/profile.jpg",
@@ -30,10 +30,18 @@
       "status": "Published",
       "role": "2nd author",
       "summary": "Examines how LLMs' moral preferences differ across languages using distributive justice scenarios and domain persona interventions. Contributed to data generation and analysis. Published Dec 2025. (* corresponding author)",
+      "abstract": "Large language models (LLMs) increasingly serve as decision-support systems across linguistically diverse populations, yet whether they reason consistently across languages remains underexplored. We investigate whether LLMs exhibit language-dependent preferences in distributive justice scenarios and whether domain persona prompting can reduce cross-linguistic inconsistencies. Using six behavioral economics scenarios adapted from canonical social preferences research, we evaluate Gemini 2.0 Flash across English and Korean in both baseline and persona-injected conditions, yielding 1,201,200 observations across ten professional domains. Results reveal substantial baseline cross-linguistic divergence: five of six scenarios exhibit significant language effects (9–56 percentage point gaps), including complete preference reversals. Domain persona injection reduces these gaps by 62.7% on average, with normative disciplines (sociology, economics, law, philosophy, and history) demonstrating greater effectiveness than technical domains. Systematic boundary conditions emerge: scenarios presenting isolated ethical conflict resist intervention. These findings parallel human foreign-language effects in moral psychology while demonstrating that computational agents are more amenable to alignment interventions. We propose a compensatory integration framework explaining when professional framing succeeds or fails, providing practical guidance for multilingual LLM deployment, and establishing cross-linguistic consistency as a critical alignment metric.",
+      "thumbnail": "/thumbs/electronics-2025.png",
       "tags": [
         "LLM",
-        "Morality"
-      ]
+        "Morality",
+        "Alignment",
+        "Multilingual",
+        "Behavioral Economics"
+      ],
+      "links": {
+        "paper": "https://www.mdpi.com/2079-9292/14/24/4919"
+      }
     }
   ],
   "ongoing": [
@@ -46,6 +54,7 @@
       "status": "In Preparation",
       "role": "1st author",
       "summary": "Tests whether deliberative prompting overrides heuristic errors in open-weight LLMs, using contamination-resistant CRT variants with matched no-conflict controls and layer-wise analysis (logit/tuned lens, cross-condition activation patching with negative controls).",
+      "thumbnail": "/thumbs/kdms-2026-poster.png",
       "tags": [
         "LLM",
         "Interpretability",
@@ -185,6 +194,7 @@
       "issuer": "2026 KDMS Summer Conference, Korea Data Mining Society",
       "year": "2026",
       "summary": "For \"Mechanisms of Intuitive Errors in Open Weight LLMs\" (Aug 24, 2026).",
+      "thumbnail": "/thumbs/kdms-2026-poster.png",
       "tags": [
         "Research"
       ]
@@ -275,7 +285,10 @@
       "summary": "Jang, S., Jeong, C., Kim, J., & Kahng, H.",
       "tags": [
         "Paper"
-      ]
+      ],
+      "links": {
+        "link": "https://www.mdpi.com/2079-9292/14/24/4919"
+      }
     },
     {
       "sourceId": "4333ba61-8687-81c7-ae77-c48121b2d2fd",
