@@ -22,6 +22,13 @@ const outPath = opt("--out", "content/content.json");
 const logPath = opt("--log", null);
 const decisionsPath = opt("--decisions", null); // machine-readable decisions (used by eval-sync)
 const dry = args.includes("--dry");
+// Holds decided by the agent's own review: --hold <sourceId>=<reason> (repeatable)
+const agentHolds = new Map(
+  args.flatMap((a, i) => (a === "--hold" && args[i + 1] ? [args[i + 1]] : [])).map((h) => {
+    const at = h.indexOf("=");
+    return [at > 0 ? h.slice(0, at) : h, at > 0 ? h.slice(at + 1) : "held by agent review"];
+  }),
+);
 
 const snap = JSON.parse(readFileSync(snapPath, "utf8"));
 const current = existsSync(outPath) ? JSON.parse(readFileSync(outPath, "utf8")) : {};
@@ -129,6 +136,11 @@ for (const [db, rows] of Object.entries(snap.databases)) {
     }
     const item = map(r);
     const list = target(db, item);
+    if (agentHolds.has(r.id)) {
+      if (prev) next[prev.list].push(prev.item);
+      decisions.push({ db, id: r.id, title, decision: "hold", reason: `agent review: ${agentHolds.get(r.id)}` + (prev ? " (kept previous version)" : "") });
+      continue;
+    }
     if (PLACEHOLDER.test(JSON.stringify(item))) {
       // keep whatever was published before; never publish a placeholder
       if (prev) next[prev.list].push(prev.item);
