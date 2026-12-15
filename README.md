@@ -54,7 +54,7 @@ The site is a landscape browser-window layout: a fixed sidebar (name, photo, men
 npm run eval:sync              # acceptance test 1
 npm run eval:guide             # acceptance test 3 (guide must be running)
 ```
-Guide with Claude: set `ANTHROPIC_API_KEY` (and a spending limit on the account). Without it, the guide runs in keyword-fallback mode.
+Guide model: set `GEMINI_API_KEY` (free tier, default model `gemini-3.5-flash-lite`, override with `GUIDE_GEMINI_MODEL`) or `ANTHROPIC_API_KEY`. Gemini is used if both are set. Without a key, or when the API errors or hits its quota, the guide answers in keyword-fallback mode.
 Maintainer agent: open the folder in Claude Code, connect the servers in `.mcp.json` via `/mcp` (GitHub MCP reads `GITHUB_PAT` from the environment), then run `/update-site`.
 
 ## Acceptance criteria and results
