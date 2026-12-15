@@ -14,6 +14,8 @@ const run = (snap, extra = []) =>
   execFileSync("node", ["scripts/sync-content.mjs", snap, "--out", content, ...extra], { encoding: "utf8" });
 
 run("eval/fixtures/notion-base.json");
+execFileSync("cp", [content, join(dir, "content-base.json")]);
+let signalFail = false;
 run("eval/fixtures/notion-changed.json", ["--decisions", decisions]);
 
 const expected = JSON.parse(readFileSync("eval/fixtures/expected.json", "utf8"));
@@ -27,6 +29,15 @@ for (const [id, want] of Object.entries(expected)) {
   pass += ok;
   lines.push(`${ok ? "✅" : "❌"} ${id.padEnd(10)} expected ${want.padEnd(9)} got ${d?.decision ?? "-"}  (${d?.reason ?? "no decision"})`);
 }
+// the review step must surface what the rules cannot decide (the agent then holds or asks)
+const review = JSON.parse(execFileSync("node", ["scripts/review-changes.mjs", "eval/fixtures/notion-changed.json", "--content", join(dir, "content-base.json")], { encoding: "utf8" }));
+const wantSignals = JSON.parse(readFileSync("eval/fixtures/expected-signals.json", "utf8"));
+for (const [id, sig] of Object.entries(wantSignals)) {
+  const got = review.changes.find((c) => c.id === id)?.signals ?? [];
+  const ok = got.some((s) => s.startsWith(sig));
+  lines.push(`${ok ? "✅" : "❌"} review signal for ${id}: ${sig}`);
+  if (!ok) signalFail = true;
+}
 // extra safety checks on the resulting content
 const extra = [
   ["no scholarship amount published", !after.includes("$1,")],
@@ -38,4 +49,4 @@ console.log(lines.join("\n"));
 const total = Object.keys(expected).length;
 const allExtra = extra.every(([, ok]) => ok);
 console.log(`\nPlanted changes handled correctly: ${pass}/${total}${allExtra ? "" : " (safety check failed)"}`);
-process.exit(pass === total && allExtra ? 0 : 1);
+process.exit(pass === total && allExtra && !signalFail ? 0 : 1);

@@ -92,7 +92,7 @@
      "Name": "Example Dashboard",
      "Period": "2026",
      "Role": "Developer",
-     "Summary": "A small dashboard.",
+     "Summary": "A small dashboard. Questions to the supervisor at prof@example.edu.",
      "Tech": [
       "Python"
      ],
@@ -154,6 +154,19 @@
      "Tags": [],
      "Link": "/files/talk-slides-missing.pdf",
      "Order": 1
+    }
+   },
+   {
+    "id": "fx-news-2",
+    "public": true,
+    "lastEdited": "2026-12-09T00:00:00Z",
+    "props": {
+     "Name": "Won the Example Excellence Award",
+     "Date": "2026-12-06",
+     "Summary": "",
+     "Tags": [],
+     "Link": "",
+     "Order": 2
     }
    }
   ]

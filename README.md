@@ -20,12 +20,13 @@ DIGB339 Business Agent Design — Project 2.
 | Step | What it observes | What it decides |
 |---|---|---|
 | Observe | Every row of the Notion "Website CMS" databases and the Profile page (via Notion MCP) | — |
-| Decide | Snapshot vs. current `content/content.json` | For each row: **add / update / remove / unchanged / ignore / hold**. Holds = placeholders or dead links. Stops and asks me if more than 3 rows would be removed. |
+| Decide (rules) | Snapshot vs. current `content/content.json` | For each row: **add / update / remove / unchanged / ignore / hold**. Holds = placeholders or dead links. |
+| Review (judgment) | Each change with old/new text and privacy · consistency · timing signals (`scripts/review-changes.mjs`) | Per change: **publish / hold / ask**, with a reason. Holds another person's contact details, unpublished results or broken claims; asks when the record contradicts itself; stops if more than 3 rows would be removed. Never rewrites my text. |
 | Act | — | Applies the change on a branch `agent/update-…`, runs `validate` + `build` |
 | Self-check | The running site at 1280px and 375px (Playwright) | Which failed check to fix next, when to stop (all pass or 3 rounds) |
 | Report | — | Writes `logs/run-….md`, opens a PR via GitHub MCP. **Never merges.** |
 
-The classification rules live in `scripts/sync-content.mjs` so every run is reproducible and testable; the agent's judgment is in when to stop, ask, hold, and what to fix.
+Mechanical rules live in `scripts/sync-content.mjs` so they are reproducible and testable; the agent's own judgment is the review step (publish / hold / ask), the stop conditions, and which fix to try when a self-check fails. `docs/demo-script.md` plants one change of each kind for the demo.
 
 **2. Visitor guide agent** — `src/lib/guide-agent.ts`, served at `/api/guide`.
 Claude gets three tools — `search_items`, `get_item`, `respond` — and decides which to call, how to re-search when a query misses, which 1–3 items to link, and when to say *"That isn't in my record."* Guardrails in code: cited ids must exist, an answer with no valid citation becomes a refusal, other people's emails are stripped, max 5 steps, rate limits, and a keyword-search fallback when no API key is set. The UI shows the agent's steps ("How the guide found this").
@@ -60,7 +61,7 @@ Maintainer agent: open the folder in Claude Code, connect the servers in `.mcp.j
 
 | # | Criterion (from the proposal) | How it is checked | Result |
 |---|---|---|---|
-| 1 | Update detection: 6 planted changes handled, nothing invented | `npm run eval:sync` on a fictional fixture (new paper, edited entry, new project, un-published item, dead link, touched-but-unchanged row) | **6/6** ✅ plus safety checks (no amounts, removed items gone) |
+| 1 | Update detection: 6 planted changes handled, nothing invented | `npm run eval:sync` on a fictional fixture (new paper, edited entry, new project, un-published item, dead link, touched-but-unchanged row) | **6/6** ✅ plus safety checks (no amounts, removed items gone) and the review step surfaces both planted issues (another person's email, an award missing from Honors) |
 | 2 | Self-check: 0 broken links, no overflow at 375px, accessibility | `npm run check` (Playwright + axe-core, every page at 1280px and 375px) | **Pass** ✅ — caught real problems three times — chip text contrast 4.07:1, gray text contrast on 46 nodes after the redesign, and an 82px mobile overflow hidden by a clipped container (the check was extended to detect it) — all fixed before merging |
 | 3 | Guide: ≥14/15 answerable linked correctly, 5/5 refusals, 0 invented items | `npm run eval:guide` on `eval/guide-questions.json` | Keyword baseline 12/15, 3/5 (`eval/results-guide-fallback.md`). Claude run: _pending API key_ |
 | 4 | 4 of 5 classmates find the right item within 60 s | `eval/visitor-task.md` | _pending_ |
