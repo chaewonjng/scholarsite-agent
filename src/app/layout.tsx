@@ -6,7 +6,7 @@ import Nav from "@/components/Nav";
 import Guide from "@/components/Guide";
 import PhotoReveal from "@/components/PhotoReveal";
 import MenuBar from "@/components/MenuBar";
-import { BriefcaseIcon, CodeIcon, FileIcon, MailIcon, ScholarIcon } from "@/components/Icons";
+import { FileIcon, MailIcon, ScholarIcon } from "@/components/Icons";
 
 // Pretendard (SIL OFL 1.1), self-hosted so the site needs no external font service.
 const sans = localFont({ src: "./fonts/PretendardVariable.woff2", variable: "--font-sans", weight: "45 920", display: "swap" });
@@ -45,8 +45,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {p.photo && <PhotoReveal src={p.photo} alt={`Portrait of ${name}`} />}
               <div className="links-row">
                 {[
-                  { key: "linkedin", label: "LinkedIn", href: L.linkedin, icon: <BriefcaseIcon /> },
-                  { key: "github", label: "GitHub", href: L.github, icon: <CodeIcon /> },
+                  { key: "linkedin", label: "LinkedIn", href: L.linkedin, icon: <img className="brand" src="/icons/linkedin.png" alt="" width={15} height={15} /> },
+                  { key: "github", label: "GitHub", href: L.github, icon: <img className="brand" src="/icons/github.png" alt="" width={15} height={15} /> },
                   { key: "scholar", label: "Google Scholar", href: L.scholar, icon: <ScholarIcon /> },
                   { key: "mail", label: "Email", href: p.email ? `mailto:${p.email}` : undefined, icon: <MailIcon /> },
                 ].map((x) =>

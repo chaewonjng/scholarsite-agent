@@ -74,6 +74,10 @@ button { font-family: inherit; }
 .ico svg { width: 15px; height: 15px; }
 a.ico:hover { background: #e4e6ec; color: var(--imsg); }
 .ico.off { color: #a1a1a6; background: #f3f3f5; cursor: default; }
+/* official brand marks, toned to gray to match the sidebar; full color on hover */
+.ico .brand { width: 15px; height: 15px; object-fit: contain; filter: grayscale(1) contrast(0.8) brightness(1.15); opacity: 0.75; transition: filter .15s, opacity .15s; }
+a.ico:hover .brand { filter: none; opacity: 1; }
+.ico.off .brand { opacity: 0.35; }
 .cv-btn { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--text); border: 1.5px solid var(--text); border-radius: 999px; padding: 3px 10px; }
 .cv-btn svg { width: 13px; height: 13px; }
 .cv-btn:hover { background: var(--text); color: #fff; text-decoration: none; }
