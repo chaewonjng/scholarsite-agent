@@ -17,6 +17,8 @@ function limited(ip: string) {
   return false;
 }
 
+export const maxDuration = 60;
+
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
   if (limited(ip)) return Response.json({ error: "Too many questions for now. Please try again in a minute." }, { status: 429 });
@@ -35,10 +37,14 @@ export async function POST(req: Request) {
   const gemini = process.env.GEMINI_API_KEY;
   const claude = process.env.ANTHROPIC_API_KEY;
   if (!gemini && !claude) return Response.json(fallback(question));
-  try {
-    return Response.json(gemini ? await askGemini(question, gemini) : await askClaude(question, claude!));
-  } catch (e) {
-    console.error("guide agent failed, using fallback:", e instanceof Error ? e.message : e);
-    return Response.json(fallback(question));
+  // One retry after a short pause (free tier limits are per minute), then keyword search.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      return Response.json(gemini ? await askGemini(question, gemini) : await askClaude(question, claude!));
+    } catch (e) {
+      console.error(`guide agent failed (attempt ${attempt + 1}):`, e instanceof Error ? e.message : e);
+      if (attempt === 0) await new Promise((r) => setTimeout(r, 2500));
+    }
   }
+  return Response.json(fallback(question));
 }

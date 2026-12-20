@@ -32,7 +32,7 @@ Rules:
 - Use ONLY facts returned by your tools. Never add facts, numbers, dates, opinions, or praise that the tools did not return.
 - Always search before answering. Search again with different words if the first search misses.
 - Use get_item when you need details (authors, dates, supervisor) before stating them.
-- If the record does not contain the answer, call respond with not_in_record=true. Do not guess, and do not answer general-knowledge questions.
+- If the record does not contain what was asked, call respond with not_in_record=true and no cited_ids, even when related items exist. Do not list nearby items instead, do not guess, and do not answer general-knowledge questions.
 - Never reveal contact details other than chae2646@korea.ac.kr.
 - Write in the visitor's language. Keep answers under 80 words, plain and specific, third person ("Chaewon ...").
 - Tone: a thoughtful colleague walking someone through her work. Not a sales or support bot: no exclamation marks, no "Great question", no superlatives, no offers like "Let me know if you need anything else".
@@ -188,10 +188,20 @@ export async function askGemini(question: string, apiKey: string): Promise<Guide
 }
 
 /** Guardrails on the model's answer: only real ids, and no answer without a citation. */
+// An answer whose first sentence says the record lacks what was asked is a refusal,
+// even if the model forgot to set not_in_record. Then no items are linked.
+const ABSENT = /\b(?:is not|isn't|are not|aren't|does not|doesn't|do not|don't|cannot|can't|has no|have no)\b[^.]*\b(?:record|site|listed|appear|indicate|include|mention)/i;
+const ABSENT_START = /^(?:there (?:is|are) no\b|no (?:record|mention|information)\b)/i;
+const ABSENT_KO = /기록에[는도]?[^.]*(?:없습니다|없어요|없음)/;
+export function saysAbsent(answer: string): boolean {
+  const first = answer.trim().split(/(?<=[.!?])\s/)[0] ?? "";
+  return ABSENT_START.test(first) || ABSENT.test(first) || ABSENT_KO.test(first);
+}
+
 function finalize(out: Record<string, unknown>, trace: GuideResult["trace"]): GuideResult {
   const ids = byId();
   const cited = (Array.isArray(out.cited_ids) ? out.cited_ids : []).map(String).filter((id) => ids.has(id)).slice(0, 3);
-  const notInRecord = Boolean(out.not_in_record) || cited.length === 0;
+  const notInRecord = Boolean(out.not_in_record) || cited.length === 0 || saysAbsent(String(out.answer ?? ""));
   const followUps = (Array.isArray(out.follow_ups) ? out.follow_ups : []).map(String).slice(0, 2);
   let answer = notInRecord ? NOT_IN_RECORD : String(out.answer ?? "").slice(0, 700);
   answer = answer.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, (e) => (e.toLowerCase() === "chae2646@korea.ac.kr" ? e : "[email removed]"));
