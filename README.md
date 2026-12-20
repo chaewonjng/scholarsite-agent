@@ -58,9 +58,9 @@ npm run eval:guide     # acceptance test 3
 
 | # | Criterion | How it was checked | Result |
 |---|---|---|---|
-| 1 | **Update detection.** Every changed row is handled correctly, nothing is invented | `npm run eval:sync`: fictional data with 6 planted changes (new paper, edited entry, new project, item made private, dead link, unchanged row) | **Pass, 6/6.** The review step also raised both planted issues (another person's email, an award missing from Honors). On real Notion data it held a phone number and asked about a personal note marked public |
+| 1 | **Update detection.** Every changed row is handled correctly, nothing invented | `npm run eval:sync`: fictional data with 6 planted changes (new paper, edited entry, new project, item made private, dead link, unchanged row) | **Pass, 6/6.** The review step also raised both planted issues (another person's email, an award missing from Honors). On real Notion data it held a phone number and asked about a personal note marked public |
 | 2 | **Self check.** No broken links, mobile overflow, serious accessibility issues or console errors | `npm run check`: Playwright and axe core, 5 pages, desktop and mobile | **Pass.** It first caught three real bugs: 4.07:1 text contrast, gray text on 46 elements, and an 82px mobile overflow hidden in a clipped container |
-| 3 | **Guide accuracy.** Answerable questions link a correct item, unanswerable ones are refused, nothing invented | The 20 question script (`eval/guide-questions.json`) in keyword mode; Gemini mode observed in the visitor task | **Partly shown.** Keyword baseline: 12/15, 3/5. In Gemini mode every answer seen in the visitor task was correct, including one refusal. The scripted Gemini run was not completed |
+| 3 | **Guide accuracy.** At least 14/15 answerable questions link a correct item, 5/5 unanswerable ones are refused, nothing invented | `npm run eval:guide` on the deployed site in Gemini mode, 20 questions (`eval/results-guide.md`) | **Not met: 13/15, 3/5, 0 invented,** up from the keyword baseline (12/15, 3/5). Some answers came from the keyword fallback |
 | 4 | **Visitor task.** At least 4 of 5 new visitors find the right item for a topic within 60 seconds | `eval/visitor-task.md`, 5 classmates | **Pass: 5/5,** about 20 seconds on average, all using the guide |
 
 ## Work process
@@ -73,7 +73,7 @@ npm run eval:guide     # acceptance test 3
 | **Main: agent** | Combined the scripts into one command, `/update-site`. Added the review step (publish, hold, ask, stop) once the agent's judgment looked hidden behind the rules |
 | **Main: site** | Built the example site with Next.js, personalized from collected design references |
 | **Main: guide** | Collected chatbot references, wrote the answer rules (system prompt, tone, refusal rule) and the response schema, then the tools and guardrails. Switched from the Claude API to the Gemini free tier because of the cost and call limits of a paid key, and added the keyword fallback |
-| **Post: verification** | Planted change tests, real Notion runs, self checks, guide checks, the visitor task |
+| **Post: verification** | Planted change tests, real Notion runs, self checks, the guide test, the visitor task |
 | **Post: release** | Deployed on Vercel, rehearsed the demo, removed the CV file from the repository because it contained an address, wrote this README |
 
 What helped: testable rules in scripts, an early self check, and one `Public` checkbox as the publishing rule. What was hard: CV and Notion disagreed (fixed the data first), long design iterations (each ran through the self check), and the agent's judgment buried under rules (added the review step).
@@ -95,8 +95,8 @@ Only rows marked `Public` reach the site, and the repository holds only informat
 
 * **Design is not automated.** Design matters for a scholar site, but it reflects the owner's taste, so it stays manual on purpose; the agent only protects it (contrast, overflow, links). The layout is not yet a shared template, so another user edits it in code. Automation was focused on what a scholar site really needs, identified before building.
 * **First data entry needs the owner.** Claude can fill Notion from a CV, but the owner must check every row.
-* **Free tier quota.** When the daily Gemini quota runs out, the guide falls back to keyword search (12/15, 3/5). Rate limits are per server instance.
+* **Free tier quota.** When the Gemini quota runs out, the guide falls back to keyword search. Rate limits are per instance.
 * **Privacy rules are patterns.** The owner's pull request review is the last safeguard.
 * **Manual runs.** The owner starts the maintainer agent. New section types need code.
-* **Guide evaluation is incomplete.** The 20 question script ran only in keyword mode. The visitor task had 5 people.
+* **Guide accuracy below target** (13/15, 3/5). It sometimes lists nearby items instead of refusing, and quota fallbacks weaken answers. Next: a stricter refusal rule and a retry before falling back.
 * **Not built:** the optional lab matching feature.
