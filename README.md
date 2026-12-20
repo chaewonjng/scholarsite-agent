@@ -36,7 +36,7 @@ So I split the work. What repeats and can be checked is automated: syncing recor
 | Self check | The running site, desktop and mobile | Which failure to fix next; stops after all pass or 3 rounds |
 | Report | | Writes a decision log in `logs/` and opens a pull request. It never merges |
 
-**Visitor guide agent.** `src/lib/guide-agent.ts` (served at `/api/guide`) is an agentic RAG guide. The model chooses among three tools (`search_items`, `get_item`, `respond`): when to search again, which items to link, and when to answer "That isn't in my record." The answer comes through the `respond` tool's schema, so code can check it: cited ids must exist, uncited answers become refusals, other people's emails are removed. It runs on the Gemini free tier (Claude also works) and falls back to keyword search if the API fails.
+**Visitor guide agent.** `src/lib/guide-agent.ts` (served at `/api/guide`) is an agentic RAG guide. The model chooses among three tools (`search_items`, `get_item`, `respond`): when to search again, which items to link, and when to answer "That isn't in my record." The answer comes through the `respond` tool's schema, so code can check it: cited ids must exist, uncited answers become refusals, other people's emails are removed. It runs on the Gemini free tier and falls back to keyword search if the API fails.
 
 ## Using it for your own site
 
