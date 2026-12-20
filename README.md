@@ -99,4 +99,3 @@ Only rows marked `Public` reach the site, and the repository holds only informat
 * **Privacy rules are patterns.** The owner's pull request review is the last safeguard.
 * **Manual runs.** The owner starts the maintainer agent; it is not scheduled. A new kind of section needs a code change.
 * **Small evaluations.** 20 questions and 5 visitors.
-* **Not built:** the optional lab matching feature.
